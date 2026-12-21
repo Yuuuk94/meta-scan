@@ -11,6 +11,10 @@ import { getSiteSetting } from "@/utils/siteSetting";
 // and <ProcessScreen> does the ping itself client-side as its first step
 // (perf fix, 2026-09-02) — the only thing still checked here is that a URL
 // exists at all, since that's free (no network call).
+// issue #94 — reads the crrUrl cookie; the layout is static now, so opt out
+// explicitly instead of relying on cookies() bail-out during prerender.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {

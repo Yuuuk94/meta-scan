@@ -9,6 +9,10 @@ import { ScanResultScreen } from "@/ui/organisms/ScanResultScreen";
 // /scan/:id, not a silent redirect. Results now live at /scan/:id
 // (spec-fixed.md "라우팅/스토어 구조 변경"); this route no longer renders
 // mock data.
+// issue #94 — reads the crrUrl cookie; the layout is static now, so opt out
+// explicitly instead of relying on cookies() bail-out during prerender.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {
