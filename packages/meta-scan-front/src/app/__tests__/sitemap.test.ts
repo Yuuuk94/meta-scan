@@ -1,5 +1,5 @@
 import sitemap from "@/app/sitemap";
-import { siteUrl } from "@/constans";
+import { siteRoutes, siteUrl } from "@/constans";
 import { getPosts } from "@/services/blogPosts";
 
 // meta-scan's own sitemap.xml (issue #10). Issue #76: thin tool screens
@@ -33,5 +33,28 @@ describe("sitemap", () => {
 
   it("drops thin tool screens and personalized results", () => {
     expect(urls.some((u) => /\/(scan|request-scan)(\/|$)/.test(u))).toBe(false);
+  });
+
+  // issue #94 — each URL declares its ko/en counterpart via hreflang
+  // alternates; the URL set itself is unchanged.
+  describe("hreflang alternates (issue #94)", () => {
+    const entries = sitemap();
+
+    it("keeps the same URL set (2 locales x routes + blog index + posts)", () => {
+      const expected =
+        siteRoutes.length * 2 + 2 + getPosts("ko").length + getPosts("en").length;
+      expect(entries).toHaveLength(expected);
+      expect(new Set(urls).size).toBe(urls.length);
+    });
+
+    it("lists the ko/en pair on every URL that has an English version", () => {
+      for (const e of entries) {
+        const path = e.url.replace(`${siteUrl}/`, "").replace(/^(ko|en)/, "");
+        expect(e.alternates?.languages).toEqual({
+          ko: `${siteUrl}/ko${path}`,
+          en: `${siteUrl}/en${path}`,
+        });
+      }
+    });
   });
 });
