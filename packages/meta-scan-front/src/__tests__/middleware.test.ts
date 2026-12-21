@@ -23,19 +23,39 @@ describe("middleware locale forwarding (issue #64)", () => {
     expect(forwarded(run("/", "lang=en"))).toBeNull();
   });
 
-  // issue #94 / #57 — bare "/" must stay a 200 (link-preview crawlers like
-  // KakaoTalk don't follow redirects): rewrite to the static locale page.
-  it("rewrites bare / to the cookie locale instead of redirecting", () => {
-    const res = run("/", "lang=en");
-    expect(res.status).toBe(200);
-    expect(res.headers.get("location")).toBeNull();
-    expect(res.headers.get("x-middleware-rewrite")).toBe("http://localhost:3000/en");
-  });
+  // issue #94 / #57 — bare "/" must stay a 200 for visitors without an
+  // explicit English preference (link-preview crawlers like KakaoTalk don't
+  // follow redirects), and its canonical must not depend on the visitor:
+  // only an explicit `lang=en` cookie is sent to /en; everyone else gets /ko.
+  describe('bare "/"', () => {
+    const rewriteTarget = (res: Response) => res.headers.get("x-middleware-rewrite");
 
-  it("rewrites bare / with no cookie to the default locale", () => {
-    const res = run("/");
-    expect(res.status).toBe(200);
-    expect(res.headers.get("x-middleware-rewrite")).toBe("http://localhost:3000/ko");
+    it("rewrites to /ko with no cookie (200, not a redirect)", () => {
+      const res = run("/");
+      expect(res.status).toBe(200);
+      expect(res.headers.get("location")).toBeNull();
+      expect(rewriteTarget(res)).toBe("http://localhost:3000/ko");
+    });
+
+    it("ignores Accept-Language (crawlers/previews) and still rewrites to /ko", () => {
+      const res = middleware(
+        new NextRequest("http://localhost:3000/", {
+          headers: { "accept-language": "en,ko;q=0.5" },
+        }),
+      );
+      expect(res.status).toBe(200);
+      expect(rewriteTarget(res)).toBe("http://localhost:3000/ko");
+    });
+
+    it("rewrites to /ko for lang=ko", () => {
+      expect(rewriteTarget(run("/", "lang=ko"))).toBe("http://localhost:3000/ko");
+    });
+
+    it("redirects (307) to /en for an explicit lang=en cookie", () => {
+      const res = run("/", "lang=en");
+      expect(res.status).toBe(307);
+      expect(res.headers.get("location")).toBe("http://localhost:3000/en");
+    });
   });
 
   it("still redirects prefix-less paths using the cookie", () => {
