@@ -117,7 +117,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "크롤러 이름과 정책은 바뀔 수 있으니 각 회사의 공식 문서를 기준으로 확인하세요. META_SCAN의 'AI 신호' 카드에서는 이 설정이 AI 검색 노출을 막고 있지 않은지 함께 봅니다.",
+          text: "크롤러 이름과 정책은 바뀔 수 있으니 각 회사의 공식 문서를 기준으로 확인하세요. META_SCAN의 'AI 신호' 카드에서는 이 설정이 [AI 검색](/ko/blog/ai-search-citation) 노출을 막고 있지 않은지 함께 봅니다. 함께 보면 좋은 글: [구글에 안 나올 때 확인할 7가지](/ko/blog/site-not-on-google)를 참고하세요.",
         },
       ],
     },

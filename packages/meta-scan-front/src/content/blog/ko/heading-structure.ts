@@ -92,7 +92,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN은 서버가 처음 보낸 HTML과 브라우저가 자바스크립트를 실행한 뒤의 HTML을 비교해, 본문이 자바스크립트에 얼마나 의존하는지를 'AI 신호' 카드에서 보여줍니다.",
+          text: "META_SCAN은 서버가 처음 보낸 HTML과 브라우저가 자바스크립트를 실행한 뒤의 HTML을 비교해, 본문이 자바스크립트에 얼마나 의존하는지를 'AI 신호' 카드에서 보여줍니다. 함께 보면 좋은 글: [title과 meta description 작성법](/ko/blog/title-description), [AI 검색 인용](/ko/blog/ai-search-citation)를 참고하세요.",
         },
       ],
     },

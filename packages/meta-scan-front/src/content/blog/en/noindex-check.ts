@@ -81,7 +81,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "Some sites block a page in robots.txt and add noindex to be extra sure, but that stops noindex from working. Google can't read a page blocked by robots.txt, so it never sees the noindex. Pages with external links can then linger in results as a bare URL with no description.",
+          text: "Some sites block a page in [robots.txt](/en/blog/robots-txt) and add noindex to be extra sure, but that stops noindex from working. Google can't read a page blocked by robots.txt, so it never sees the noindex. Pages with external links can then linger in results as a bare URL with no description.",
         },
         {
           type: "callout",
@@ -122,7 +122,7 @@ export const post: BlogPost = {
           items: [
             "Run the curl commands above against production and confirm both the tag and header are gone.",
             "In Search Console URL Inspection, run \"Test live URL\" and look for \"Indexing allowed\".",
-            "Click \"Request indexing\". Requesting a few key pages is enough; the rest are picked up via the sitemap and links.",
+            "Click \"Request indexing\". Requesting a few key pages is enough; the rest are picked up via the [sitemap](/en/blog/sitemap-xml) and links.",
             "Watch \"Excluded by 'noindex' tag\" in Indexing > Pages shrink over days to weeks.",
           ],
         },

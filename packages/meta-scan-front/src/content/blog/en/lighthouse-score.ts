@@ -116,7 +116,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "Lighthouse is a lab measurement. Machine performance, network conditions and server response time make the same page score a few points differently on each run. Look at the trend across several runs rather than one number.",
+          text: "Lighthouse is a lab measurement. Machine performance, network conditions and server response time make the same page score a few points differently on each run. Look at the trend across several runs rather than one number. Related reading: [SEO vs AEO vs GEO](/en/blog/seo-aeo-geo), [heading structure](/en/blog/heading-structure).",
         },
         {
           type: "list",

@@ -113,7 +113,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN 블로그도 아직 한국어 글만 있어서 영어 블로그 목록은 noindex로 두고, 글별 hreflang은 실제로 존재하는 언어만 연결합니다. 번역본이 생기면 그때 양쪽을 연결하는 방식입니다.",
+          text: "META_SCAN 블로그도 아직 한국어 글만 있어서 영어 블로그 목록은 noindex로 두고, 글별 hreflang은 실제로 존재하는 언어만 연결합니다. 번역본이 생기면 그때 양쪽을 연결하는 방식입니다. 함께 보면 좋은 글: [sitemap.xml 제출 방법](/ko/blog/sitemap-xml)를 참고하세요.",
         },
       ],
     },

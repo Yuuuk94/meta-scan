@@ -113,7 +113,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "That is why META_SCAN kept its English blog index noindex until English articles existed, and only links language versions that actually exist for each post.",
+          text: "That is why META_SCAN kept its English blog index [noindex](/en/blog/noindex-check) until English articles existed, and only links language versions that actually exist for each post.",
         },
       ],
     },

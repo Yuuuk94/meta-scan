@@ -112,7 +112,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "Next.js(App Router)에서는 페이지 컴포넌트에서 `<script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />`를 렌더링하는 방식이 공식 문서에 안내되어 있습니다. 글 데이터에서 객체를 만드는 함수를 따로 두면 테스트하기도 쉽습니다. 워드프레스는 대부분의 SEO 플러그인이 Article, Organization, BreadcrumbList를 자동으로 넣어 줍니다.",
+          text: "Next.js(App Router)에서는 페이지 컴포넌트에서 `<script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />`를 렌더링하는 방식이 공식 문서에 안내되어 있습니다. 글 데이터에서 객체를 만드는 함수를 따로 두면 테스트하기도 쉽습니다. 워드프레스는 대부분의 SEO 플러그인이 Article, Organization, BreadcrumbList를 자동으로 넣어 줍니다. 함께 보면 좋은 글: [AI 검색 인용](/ko/blog/ai-search-citation), [SEO·AEO·GEO 차이](/ko/blog/seo-aeo-geo)를 참고하세요.",
         },
       ],
     },

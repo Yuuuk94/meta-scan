@@ -116,7 +116,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "Lighthouse는 실험실(lab) 측정입니다. 실행하는 컴퓨터 성능, 네트워크 상태, 서버 응답 시간에 따라 같은 페이지도 실행할 때마다 몇 점씩 다르게 나옵니다. 하나의 숫자보다 여러 번 실행한 경향을 보세요.",
+          text: "Lighthouse는 실험실(lab) 측정입니다. 실행하는 컴퓨터 성능, 네트워크 상태, 서버 응답 시간에 따라 같은 페이지도 실행할 때마다 몇 점씩 다르게 나옵니다. 하나의 숫자보다 여러 번 실행한 경향을 보세요. 함께 보면 좋은 글: [SEO·AEO·GEO 차이](/ko/blog/seo-aeo-geo), [제목 태그(H1~H6) 구조](/ko/blog/heading-structure)를 참고하세요.",
         },
         {
           type: "list",

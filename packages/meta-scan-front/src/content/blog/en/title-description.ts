@@ -25,7 +25,7 @@ export const post: BlogPost = {
           type: "list",
           items: [
             "**Unique topic first**: \"Page topic - Brand\" survives truncation better than \"Brand - Page topic\".",
-            "**Words people search for**: use the user's vocabulary, not internal jargon. \"Site not showing up on Google\" gets searched; \"index coverage remediation\" doesn't.",
+            "**Words people search for**: use the user's vocabulary, not internal jargon. \"Site [not showing up on Google](/en/blog/site-not-on-google)\" gets searched; \"index coverage remediation\" doesn't.",
             "**Consistent with the H1**: when the title and the main heading say different things, Google is more likely to rewrite the title.",
             "**No keyword lists**: \"SEO, SEO checker, SEO tool, free SEO\" reads as spam and gets replaced.",
           ],
@@ -117,7 +117,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "After launch, use Search Console's performance report to find pages with many impressions but a low click-through rate, and rewrite their titles and descriptions. It is the quickest way to gain visits without changing rankings.",
+          text: "After launch, use Search Console's performance report to find pages with many impressions but a low click-through rate, and rewrite their titles and descriptions. It is the quickest way to gain visits without changing rankings. Related reading: [OG tags and link previews](/en/blog/og-tags-preview).",
         },
       ],
     },

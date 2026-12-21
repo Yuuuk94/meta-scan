@@ -117,7 +117,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "배포 후에는 서치콘솔 실적 보고서에서 노출은 많은데 클릭률이 낮은 페이지를 찾아 title과 description을 고쳐 보세요. 순위를 바꾸지 않고도 방문을 늘릴 수 있는 가장 빠른 방법입니다.",
+          text: "배포 후에는 서치콘솔 실적 보고서에서 노출은 많은데 클릭률이 낮은 페이지를 찾아 title과 description을 고쳐 보세요. 순위를 바꾸지 않고도 방문을 늘릴 수 있는 가장 빠른 방법입니다. 함께 보면 좋은 글: [OG 태그와 공유 미리보기](/ko/blog/og-tags-preview), [제목 태그(H1~H6) 구조](/ko/blog/heading-structure)를 참고하세요.",
         },
       ],
     },
