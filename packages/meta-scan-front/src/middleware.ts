@@ -46,15 +46,26 @@ export function middleware(req: NextRequest) {
     response.cookies.set(langKey, lang, { httpOnly: false });
   }
 
-  // issue #94 — bare "/" has no page of its own (everything lives under the
-  // static [lang] root layout), so it redirects like any prefix-less path.
+  // issue #94 / #57 — bare "/" has no page of its own (everything lives under
+  // the static [lang] root layout), but it must stay a 200 with OG tags (link
+  // preview crawlers don't follow redirects), so it is rewritten, not
+  // redirected. Other prefix-less paths still redirect.
   const hasLocalePrefix = allowLanguages.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );
 
+  if (!hasLocalePrefix && (!pathname || pathname === "/")) {
+    req.nextUrl.pathname = `/${lang}`;
+    const rewrite = NextResponse.rewrite(req.nextUrl, {
+      request: { headers: requestHeaders },
+    });
+    for (const c of response.cookies.getAll()) rewrite.cookies.set(c);
+    return rewrite;
+  }
+
   if (!hasLocalePrefix) {
     req.nextUrl.pathname =
-      !pathname || pathname === "/" ? `/${lang}` : `/${lang}${pathname}`;
+      `/${lang}${pathname}`;
     const redirectResponse = NextResponse.redirect(req.nextUrl);
     for (const c of response.cookies.getAll()) {
       redirectResponse.cookies.set(c);
