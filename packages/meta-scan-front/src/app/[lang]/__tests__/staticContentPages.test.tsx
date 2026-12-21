@@ -29,8 +29,8 @@ jest.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const params = (lang: string, extra: object = {}) => ({
-  params: Promise.resolve({ lang, ...extra }),
+const params = <T extends object>(lang: string, extra?: T) => ({
+  params: Promise.resolve({ lang, ...extra } as { lang: string } & T),
 });
 
 describe("content pages are static-renderable (issue #94)", () => {

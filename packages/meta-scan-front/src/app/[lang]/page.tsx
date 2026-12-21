@@ -15,7 +15,7 @@ import { ProcessSection } from "@/ui/organisms/ProcessSection";
 import { CheckGroupsSection } from "@/ui/organisms/CheckGroupsSection";
 import { LatestPostsSection } from "@/ui/organisms/LatestPostsSection";
 import { getPost, getPosts } from "@/services/blogPosts";
-import { getSiteSetting } from "@/utils/siteSetting";
+import { toLang } from "@/services/toLang";
 
 export async function generateMetadata({
   params,
@@ -26,8 +26,12 @@ export async function generateMetadata({
   return getPageMetadata(lang, "seoHome", "");
 }
 
-export default async function HomePage() {
-  const { theme, lang } = await getSiteSetting();
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const lang = toLang((await params).lang);
   const dict = await getDictionary(lang);
   const t = dict.main;
   const schemaInput = {
@@ -48,9 +52,9 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <HeroSection theme={theme} lang={lang} t={t} />
+      <HeroSection lang={lang} t={t} />
       {/* Process Section */}
-      <ProcessSection theme={theme} lang={lang} t={t} />
+      <ProcessSection lang={lang} t={t} />
       <CheckGroupsSection
         title={t.checkGroupsTitle as string}
         linkLabel={t.checkGroupsLink as string}
@@ -63,7 +67,7 @@ export default async function HomePage() {
         posts={getPosts(lang)}
       />
       {/* FAQ Section */}
-      <FAQSection theme={theme} lang={lang} t={t} />
+      <FAQSection lang={lang} t={t} />
       {/* FAQ JSON-LD (issue #11) — only rendered here, on HomePage, since
        * FAQSection is the only place this FAQ data appears. */}
       <JsonLd data={buildFaqSchema(t)} />

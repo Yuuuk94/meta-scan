@@ -14,6 +14,8 @@ interface DefaultPageProps extends DefaultProps {
   t: Record<string, string | string[]>;
 }
 interface DefaultProps {
-  theme: Theme;
+  /** Optional since issue #94 — static pages no longer know the theme on the
+   * server (applied in the browser by an inline head script). */
+  theme?: Theme;
   lang: Language;
 }

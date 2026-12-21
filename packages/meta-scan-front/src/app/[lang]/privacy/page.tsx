@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getPageMetadata } from "@/services/getPageMetadata";
 import { getDictionary } from "@/dictionaries";
-import { getSiteSetting } from "@/utils/siteSetting";
+import { toLang } from "@/services/toLang";
 import { NumberLabel } from "@/ui/atoms/NumberLabel";
 import { getContent } from "./content";
 
@@ -17,8 +17,12 @@ export async function generateMetadata({
   return getPageMetadata(lang, "seoPrivacy", "/privacy");
 }
 
-export default async function PrivacyPage() {
-  const { lang } = await getSiteSetting();
+export default async function PrivacyPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const lang = toLang((await params).lang);
   const t = (await getDictionary(lang)).legal;
   const { lead, sections } = getContent(contactEmail)[lang];
 

@@ -5,17 +5,19 @@ import { Button } from "@/ui/atoms/Button";
 import { allowLanguages, allowTheme, langKey, themeKey } from "@/constans";
 import { setDocumentCookies } from "@/utils/cookies";
 
-export const ToggleSetting = ({ theme, lang, t }: DefaultPageProps) => {
+// issue #94 — the theme is not a server prop anymore (static pages): the icon
+// swaps via the `dark:` variant and the toggle reads the live <html data-theme>.
+export const ToggleSetting = ({ lang, t }: DefaultPageProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const setTheme = () => {
     if (pathname.includes("/request")) return;
-    const next = allowTheme.filter((a) => a != theme)[0];
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = allowTheme.filter((a) => a != current)[0];
     document.documentElement.setAttribute("data-theme", next);
     setDocumentCookies(themeKey, next);
-    router.refresh();
   };
 
   const setLang = () => {
@@ -38,11 +40,8 @@ export const ToggleSetting = ({ theme, lang, t }: DefaultPageProps) => {
         onClick={setTheme}
         className="text-muted-foreground hover:text-foreground"
       >
-        {theme === "dark" ? (
-          <Sun className="h-4 w-4" />
-        ) : (
-          <Moon className="h-4 w-4" />
-        )}
+        <Sun className="hidden h-4 w-4 dark:block" />
+        <Moon className="h-4 w-4 dark:hidden" />
       </Button>
       <Button
         variant="ghost"

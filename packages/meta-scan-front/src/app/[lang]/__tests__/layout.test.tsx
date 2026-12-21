@@ -8,13 +8,13 @@ import { siteUrl } from "@/constans";
 // AdSense "site not found" review failure.
 describe("RootLayout metadata (issue #48)", () => {
   it("uses siteUrl (not a hardcoded example.com) for the Open Graph url", async () => {
-    const { metadata } = await import("@/app/layout");
+    const { metadata } = await import("@/app/[lang]/layout");
 
     expect(metadata.openGraph?.url).toBe(siteUrl);
   });
 
   it("uses siteUrl (not a hardcoded example.com) for the Open Graph image url", async () => {
-    const { metadata } = await import("@/app/layout");
+    const { metadata } = await import("@/app/[lang]/layout");
 
     const images = metadata.openGraph?.images;
     const first = Array.isArray(images) ? images[0] : images;
@@ -39,7 +39,7 @@ describe("RootLayout metadata (issue #48)", () => {
       process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID = "ca-pub-9590914027828852";
       jest.resetModules();
 
-      const { metadata } = await import("@/app/layout");
+      const { metadata } = await import("@/app/[lang]/layout");
 
       expect(metadata.other).toEqual(
         expect.objectContaining({
@@ -52,14 +52,14 @@ describe("RootLayout metadata (issue #48)", () => {
       delete process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
       jest.resetModules();
 
-      const { metadata } = await import("@/app/layout");
+      const { metadata } = await import("@/app/[lang]/layout");
 
       expect(metadata.other?.["google-adsense-account"]).toBeUndefined();
     });
   });
 
   it("always includes the Naver site verification meta tag", async () => {
-    const { metadata } = await import("@/app/layout");
+    const { metadata } = await import("@/app/[lang]/layout");
 
     expect(metadata.other?.["naver-site-verification"]).toBe(
       "e9053dabe6509257898e2669916eb487e16e6f5b",
