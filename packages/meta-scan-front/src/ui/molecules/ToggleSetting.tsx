@@ -1,5 +1,5 @@
 "use client";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { Languages, Moon, Sun } from "lucide-react";
 import { Button } from "@/ui/atoms/Button";
 import { allowLanguages, allowTheme, langKey, themeKey } from "@/constans";
@@ -10,7 +10,6 @@ import { setDocumentCookies } from "@/utils/cookies";
 export const ToggleSetting = ({ lang, t }: DefaultPageProps) => {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   const setTheme = () => {
     if (pathname.includes("/request")) return;
@@ -26,7 +25,9 @@ export const ToggleSetting = ({ lang, t }: DefaultPageProps) => {
     setDocumentCookies(langKey, next);
     const segments = pathname.split("/");
     segments[1] = next;
-    router.push(segments.join("/") + `?${searchParams}`);
+    // window.location (not useSearchParams) — that hook would force a
+    // Suspense/CSR bailout in the statically rendered header (issue #94).
+    router.push(segments.join("/") + window.location.search);
     router.refresh();
   };
 
