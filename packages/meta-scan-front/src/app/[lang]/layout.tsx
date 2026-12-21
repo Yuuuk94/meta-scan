@@ -1,37 +1,7 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Big_Shoulders, IBM_Plex_Sans } from "next/font/google";
 import { allowLanguages, pageTitle, siteUrl } from "@/constans";
-import { RootHeader } from "@/ui/organisms/RootHeader";
-import { RootFooter } from "@/ui/organisms/RootFooter";
-import { AnalyticsGate } from "@/ui/organisms/AnalyticsGate";
-import { AutoAdsScript } from "@/ui/organisms/AutoAdsScript";
-import { Loading } from "@/ui/atoms/Loading";
-import { themeInitScript } from "@/services/themeInitScript";
-import { getDictionary } from "@/dictionaries";
-
-import "@/css/globals.css";
-
-// Zine Index typography (docs/design-system.md §3): condensed display face
-// for headlines/numbers, IBM Plex Sans for everything else. Replaces the
-// prior Roboto/Geist Mono pairing from the superseded ADR-004 palette.
-//
-// design-system.md names "Big Shoulders Display" specifically, but Google
-// Fonts has since folded Display/Text/Inline/Stencil into one variable
-// family ("Big Shoulders") — next/font/google only exposes the merged
-// family, so this loads that at the same 700/800/900 weights instead.
-const bigShoulders = Big_Shoulders({
-  variable: "--font-big-shoulders",
-  weight: ["700", "800", "900"],
-  subsets: ["latin"],
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-ibm-plex-sans",
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-});
+import { SiteShell } from "@/ui/organisms/SiteShell";
 
 const meta = {
   title: pageTitle,
@@ -68,6 +38,11 @@ export const metadata: Metadata = {
 // any such call makes every page render per request (no-store, 2.5s TTFB).
 // Locale comes from the URL [lang] param; theme is applied in the browser by
 // the inline <head> script, so no `data-theme` is server-rendered.
+// Only the supported locales match this segment; anything else (e.g. /foo.txt)
+// is a truly unmatched path and gets the global not-found with site chrome
+// (a notFound() thrown by this root layout itself would yield a bare 404).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return allowLanguages.map((lang) => ({ lang }));
 }
@@ -83,34 +58,5 @@ export default async function LangLayout({
   // issue #76 — an unknown first segment (e.g. /foo.txt, which the middleware
   // lets through as a "public file") used to render the home page with 200.
   if (!allowLanguages.includes(raw)) notFound();
-  const lang = raw as Language;
-  // The server-rendered header/footer status starts "pending" and
-  // <ServiceStatus> resolves it with one client-side ping (issue #44) — an
-  // SSR ping here would be baked in at build time for a static page.
-  const ready: ServiceReadyStatus = "pending";
-  const cookieConsentT = (await getDictionary(lang)).cookieConsent;
-  return (
-    <html lang={lang} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body
-        className={`${bigShoulders.variable} ${ibmPlexSans.variable} antialiased`}
-      >
-        <div className="min-h-screen bg-background">
-          <RootHeader lang={lang} ready={ready} />
-          <main className="min-h-screen">
-            <Suspense fallback={<Loading />}>{children}</Suspense>
-          </main>
-          <RootFooter lang={lang} ready={ready} />
-          {/* issue #19 analytics-integration — GA4, gated on
-           * NEXT_PUBLIC_GA_MEASUREMENT_ID + user consent. */}
-          <AnalyticsGate lang={lang} t={cookieConsentT} />
-          {/* issue #48 domain-migration — Google Auto Ads global loader,
-           * gated on NEXT_PUBLIC_ADSENSE_CLIENT_ID, mounted once here. */}
-          <AutoAdsScript />
-        </div>
-      </body>
-    </html>
-  );
+  return SiteShell({ lang: raw as Language, children });
 }

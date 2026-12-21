@@ -54,7 +54,9 @@ export default async function HomePage({
       {/* Hero Section */}
       <HeroSection lang={lang} t={t} />
       {/* Process Section */}
-      <ProcessSection lang={lang} t={t} />
+      {/* A copy, not `t` itself: sharing one object between the client sections
+       * and this server section stalls React Flight in `next dev` (issue #94). */}
+      <ProcessSection lang={lang} t={{ ...t }} />
       <CheckGroupsSection
         title={t.checkGroupsTitle as string}
         linkLabel={t.checkGroupsLink as string}

@@ -22,6 +22,18 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // issue #94 / #57 — bare "/" must have one canonical (/ko) regardless of the
+  // visitor, and stay a 200 with OG tags for link-preview crawlers (they don't
+  // follow redirects). Only an explicit `lang=en` cookie is sent to /en;
+  // everyone else (no cookie, Accept-Language, bots) is rewritten to /ko.
+  if (pathname === "/") {
+    const explicit = req.cookies.get(langKey)?.value;
+    req.nextUrl.pathname = `/${explicit === "en" ? "en" : defaultLang}`;
+    return explicit === "en"
+      ? NextResponse.redirect(req.nextUrl)
+      : NextResponse.rewrite(req.nextUrl);
+  }
+
   let theme = req.cookies.get(themeKey)?.value;
   let lang = req.cookies.get(langKey)?.value;
 
@@ -46,26 +58,13 @@ export function middleware(req: NextRequest) {
     response.cookies.set(langKey, lang, { httpOnly: false });
   }
 
-  // issue #94 / #57 — bare "/" has no page of its own (everything lives under
-  // the static [lang] root layout), but it must stay a 200 with OG tags (link
-  // preview crawlers don't follow redirects), so it is rewritten, not
-  // redirected. Other prefix-less paths still redirect.
+  // Other prefix-less paths redirect to the visitor's locale.
   const hasLocalePrefix = allowLanguages.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );
 
-  if (!hasLocalePrefix && (!pathname || pathname === "/")) {
-    req.nextUrl.pathname = `/${lang}`;
-    const rewrite = NextResponse.rewrite(req.nextUrl, {
-      request: { headers: requestHeaders },
-    });
-    for (const c of response.cookies.getAll()) rewrite.cookies.set(c);
-    return rewrite;
-  }
-
   if (!hasLocalePrefix) {
-    req.nextUrl.pathname =
-      `/${lang}${pathname}`;
+    req.nextUrl.pathname = `/${lang}${pathname}`;
     const redirectResponse = NextResponse.redirect(req.nextUrl);
     for (const c of response.cookies.getAll()) {
       redirectResponse.cookies.set(c);
