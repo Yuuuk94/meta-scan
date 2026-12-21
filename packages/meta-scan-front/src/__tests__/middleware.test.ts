@@ -23,6 +23,14 @@ describe("middleware locale forwarding (issue #64)", () => {
     expect(forwarded(run("/", "lang=en"))).toBeNull();
   });
 
+  // issue #94 — bare "/" has no page of its own anymore (every page lives
+  // under the static [lang] root layout), so the redirect handles it.
+  it("redirects bare / to the cookie locale", () => {
+    const res = run("/", "lang=en");
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toBe("http://localhost:3000/en");
+  });
+
   it("still redirects prefix-less paths using the cookie", () => {
     const res = run("/privacy", "lang=en");
     expect(res.status).toBe(307);
