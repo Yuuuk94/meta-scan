@@ -251,6 +251,13 @@ push와 `gh pr merge`는 사람 확인을 거침). hook이 못 잡는 판단 하
 CDN mermaid.js로 다이어그램을 렌더링합니다 — 자동 생성 스킬 없이 직접 작성한 `<pre
 class="mermaid">` 블록이므로, 코드가 바뀌면 다이어그램도 손으로 갱신해야 합니다.
 
+## 디자인 아티팩트는 하나만 (사용자 확정 규칙, 2026-12-22)
+
+meta-scan의 모든 디자인 작업은 기존 캔버스 **"meta-scan Wireframes"**
+(https://claude.ai/artifact/9NEVeq5NzDjSixPuRdaWxj) 하나에만 추가합니다 — 이슈별 새 페이지(예:
+`donation-63`)와 아트보드를 그 캔버스 안에 만들고, **새 디자인 아티팩트/캔버스를 절대 만들지 않습니다**
+(Artifact quickstart·type_url 생성 금지).
+
 ## 패키지별 가이드
 
 `packages/meta-scan-api/CLAUDE.md`와 `packages/meta-scan-front/CLAUDE.md`에는 패키지 범위의

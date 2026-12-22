@@ -36,4 +36,21 @@ describe("RootHeader menu labels (#98)", () => {
     expect(screen.getByText("Support")).toBeInTheDocument();
     expect(screen.getByLabelText("Support on Ko-fi")).toBeInTheDocument();
   });
+
+  it.each(["ko", "en"] as const)("%s: Prompts link goes to /%s/prompts (#103)", async (lang) => {
+    await renderHeader(lang);
+    expect(screen.getByRole("link", { name: "Prompts" })).toHaveAttribute(
+      "href",
+      `/${lang}/prompts`,
+    );
+  });
+
+  it("Prompts link comes before Blog (#106)", async () => {
+    await renderHeader("en");
+    const prompts = screen.getByRole("link", { name: "Prompts" });
+    const blog = screen.getByRole("link", { name: "Blog" });
+    expect(
+      prompts.compareDocumentPosition(blog) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 });

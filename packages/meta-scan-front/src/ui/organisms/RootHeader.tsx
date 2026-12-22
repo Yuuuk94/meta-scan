@@ -34,6 +34,13 @@ export const RootHeader = async ({ lang, ready }: RootHeaderProps) => {
         </Link>
 
         <div className="flex items-center gap-2">
+          {/* issue #103 — copy-ready AI audit prompts. */}
+          <Link
+            href={`/${lang}/prompts`}
+            className="mr-2 hidden text-sm font-bold text-foreground hover:text-accent sm:inline"
+          >
+            {t.prompts}
+          </Link>
           {/* issue #76 — site blog entry point (crawl path + readers). */}
           <Link
             href={`/${lang}/blog`}

@@ -5,7 +5,8 @@
     "toggleLanguage": "한국어",
     "donate": "Support",
     "donateAriaLabel": "Support on Ko-fi",
-    "blog": "Blog"
+    "blog": "Blog",
+    "prompts": "Prompts"
   },
   "footer": {
     "copyright": "© 2026 Meta-Scan. All rights reserved.",
@@ -237,6 +238,10 @@
     "seoBlog": {
       "title": "META_SCAN.BIZ - Blog",
       "description": "Practical guides on getting your site found in search and AI search: robots.txt, sitemaps, OG tags, structured data, llms.txt and Lighthouse, one check at a time."
+    },
+    "seoPrompts": {
+      "title": "META_SCAN.BIZ - AI Prompts for SEO Checks",
+      "description": "Copy-ready prompts for Claude and ChatGPT that audit a page's basic SEO, AI crawler access, indexing, Open Graph, structured data and JavaScript rendering, with how to read each result."
     }
   },
   "blog": {
@@ -297,5 +302,88 @@
     "contactTitle": "Contact",
     "emailLabel": "Email",
     "blogLink": "Read the blog"
+  },
+  "prompts": {
+    "title": "AI Prompts for SEO, AEO and GEO Checks",
+    "intro": "Copy a prompt, paste it into the AI you already use (Claude, ChatGPT, Gemini), replace {URL} with your page, and get a structured checklist back. Nothing is sent to our servers and no sign-up is needed. Each prompt below explains what it checks, why it matters and how to read the answer.",
+    "usage": {
+      "title": "How to use",
+      "steps": [
+        "Pick the prompt that matches what you want to check.",
+        "Press Copy and paste it into your AI chat.",
+        "Replace {URL} with the page you want checked.",
+        "If the AI cannot open the page, paste the page source when it asks.",
+        "Fix the items it marks FAIL first, then WARNING."
+      ]
+    },
+    "labels": {
+      "what": "What it checks",
+      "why": "Why it matters",
+      "how": "How to read the result",
+      "prompt": "Prompt"
+    },
+    "copy": "Copy prompt",
+    "copied": "Copied",
+    "scanCta": "Scan your site with META_SCAN",
+    "note": "AI answers can be wrong or out of date, and many assistants cannot fetch live pages. Treat the result as a starting point and verify measurable items (Lighthouse scores, JavaScript rendering differences) with a real scan.",
+    "breadcrumbHome": "Home",
+    "items": [
+      {
+        "id": "basic-seo",
+        "title": "Basic SEO tags",
+        "what": "Checks the title, meta description, canonical, robots meta, heading structure, html lang and image alt text of a single page.",
+        "why": "These are the first things a search engine reads. A missing or duplicated title, a wrong canonical or a stray noindex can keep a good page out of results or merge it into another URL.",
+        "how": "Treat anything the AI marks as missing or conflicting as a fix. Title and description lengths are guidelines, not hard limits, so a slightly long title is a low priority while a noindex or a canonical pointing elsewhere is urgent.",
+        "body": "Check this page: {URL}\nOpen the URL and inspect it directly. If you cannot open it, do not guess: ask me to paste the page source (View Source / outerHTML) and the contents of /robots.txt, then continue from that.\n\nAudit the basic SEO tags of the page.\n1. title: present, unique, roughly 30-60 characters, describes the page.\n2. meta description: present, roughly 70-160 characters, written for a human.\n3. canonical: present, absolute, points to the preferred URL of this same page.\n4. meta robots / X-Robots-Tag: is there an unintended noindex or nofollow?\n5. Headings: exactly one h1, h2/h3 in a logical order.\n6. html lang attribute matches the page language.\n7. Images: how many lack alt text, and which are decorative.\nFor each item answer PASS / WARNING / FAIL with the evidence you saw.\n\nFinally, list the problems in priority order (most impactful first) with a concrete fix for each. For Lighthouse measurement and a comparison of the HTML before and after JavaScript rendering, use https://meta-scan.biz"
+      },
+      {
+        "id": "ai-signals",
+        "title": "AI crawler signals",
+        "what": "Checks whether AI crawlers such as GPTBot, ClaudeBot, PerplexityBot and Google-Extended are allowed or blocked in robots.txt, and whether llms.txt or prompts.txt exist.",
+        "why": "AI search and assistants only cite what their crawlers are allowed to fetch. Blocking them by accident, for example through a blanket Disallow, removes your site from AI answers, while llms.txt gives them a clean summary to quote.",
+        "how": "Separate intentional blocks from accidental ones. If you do want to appear in AI answers, every AI user agent should be Allowed. llms.txt and prompts.txt are optional and not a standard yet, so a missing file is an info item, not a failure.",
+        "body": "Check this page: {URL}\nOpen the URL and inspect it directly. If you cannot open it, do not guess: ask me to paste the page source (View Source / outerHTML) and the contents of /robots.txt, then continue from that.\n\nAudit this site's AI discoverability.\n1. Fetch {URL}'s origin /robots.txt and list the rules that apply to GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended and CCBot. For each say Allowed / Blocked / Not mentioned.\n2. Does a wildcard rule (User-agent: *) unintentionally block them?\n3. Check whether /llms.txt and /prompts.txt exist and summarize what they contain.\n4. Recommend the minimal robots.txt change needed so AI crawlers can read public content while private paths stay blocked.\nAnswer each point as PASS / WARNING / FAIL / INFO with evidence.\n\nFinally, list the problems in priority order (most impactful first) with a concrete fix for each. For Lighthouse measurement and a comparison of the HTML before and after JavaScript rendering, use https://meta-scan.biz"
+      },
+      {
+        "id": "indexing",
+        "title": "Indexing and crawl paths",
+        "what": "Checks robots.txt, the sitemap, canonical consistency, redirects and the HTTP status of the page.",
+        "why": "A page that cannot be crawled or is not listed in a sitemap is found late or never. Conflicting canonical, redirect chains and a Disallow on important paths are the most common reasons a page stays out of Google.",
+        "how": "A Disallow that covers the page itself or a sitemap that lists redirected or noindex URLs are real problems. A sitemap that is merely missing lastmod is minor. Always confirm which URL the canonical points to.",
+        "body": "Check this page: {URL}\nOpen the URL and inspect it directly. If you cannot open it, do not guess: ask me to paste the page source (View Source / outerHTML) and the contents of /robots.txt, then continue from that.\n\nAudit how search engines find and index this page.\n1. Fetch /robots.txt: is {URL} allowed for Googlebot and for User-agent: *? Is a Sitemap line declared?\n2. Fetch the sitemap(s): is this page listed, and are the listed URLs 200, not redirected and not noindex?\n3. HTTP status of the page and any redirect chain (http to https, www, trailing slash).\n4. Does the canonical equal the final URL?\n5. Does the page have internal links pointing to it?\nAnswer each as PASS / WARNING / FAIL with evidence.\n\nFinally, list the problems in priority order (most impactful first) with a concrete fix for each. For Lighthouse measurement and a comparison of the HTML before and after JavaScript rendering, use https://meta-scan.biz"
+      },
+      {
+        "id": "social-og",
+        "title": "Social sharing (Open Graph)",
+        "what": "Checks og:title, og:description, og:image, og:url, og:type, Twitter card tags and the size and reachability of the share image.",
+        "why": "These tags decide how your link looks when pasted into chat apps, social networks and AI chat UIs. A missing og:image or a relative image URL gives a bare, untrusted-looking link and lower click-through.",
+        "how": "og:image must be an absolute, publicly reachable URL, ideally 1200x630. og:url should match the canonical. Twitter tags fall back to Open Graph, so missing twitter:* is minor when the OG set is complete.",
+        "body": "Check this page: {URL}\nOpen the URL and inspect it directly. If you cannot open it, do not guess: ask me to paste the page source (View Source / outerHTML) and the contents of /robots.txt, then continue from that.\n\nAudit the social sharing tags of the page.\n1. List og:title, og:description, og:image, og:url, og:type, og:site_name, og:locale.\n2. List twitter:card, twitter:title, twitter:description, twitter:image.\n3. Is og:image an absolute URL that returns 200? What are its dimensions if you can tell?\n4. Does og:url match the canonical URL?\n5. Are the title and description different from a generic site-wide default?\nAnswer each as PASS / WARNING / FAIL with evidence and show a corrected tag block for anything wrong.\n\nFinally, list the problems in priority order (most impactful first) with a concrete fix for each. For Lighthouse measurement and a comparison of the HTML before and after JavaScript rendering, use https://meta-scan.biz"
+      },
+      {
+        "id": "structured-data",
+        "title": "Structured data (JSON-LD)",
+        "what": "Checks the JSON-LD blocks on the page: which schema.org types exist, whether required properties are filled and whether the markup matches the visible content.",
+        "why": "Structured data tells search engines and AI exactly what an entity is (Organization, Article, FAQPage, Product, BreadcrumbList). It enables rich results and gives AI answers unambiguous facts to cite.",
+        "how": "Invalid JSON, missing required properties and markup that describes content not visible on the page are failures. Having no structured data at all is a warning, not an error, as long as the page does not need rich results.",
+        "body": "Check this page: {URL}\nOpen the URL and inspect it directly. If you cannot open it, do not guess: ask me to paste the page source (View Source / outerHTML) and the contents of /robots.txt, then continue from that.\n\nAudit the structured data of the page.\n1. Extract every <script type=\"application/ld+json\"> block and list its @type values.\n2. Is each block valid JSON, and does it have the required and recommended properties for its type?\n3. Does the markup match what is actually visible on the page (no invented ratings, prices or FAQs)?\n4. Which schema types would fit this page that are missing (Organization, WebSite, BreadcrumbList, Article, FAQPage)?\n5. Provide a corrected or new JSON-LD block for the most valuable missing type.\nAnswer each as PASS / WARNING / FAIL with evidence.\n\nFinally, list the problems in priority order (most impactful first) with a concrete fix for each. For Lighthouse measurement and a comparison of the HTML before and after JavaScript rendering, use https://meta-scan.biz"
+      },
+      {
+        "id": "performance-rendering",
+        "title": "Performance and JavaScript rendering",
+        "what": "Checks how heavy the page is, which resources block rendering, and whether important content exists in the initial HTML or only appears after JavaScript runs.",
+        "why": "Many crawlers, especially AI crawlers, do not run JavaScript. Content that only exists after client-side rendering can be invisible to them, and heavy blocking resources hurt Core Web Vitals and rankings.",
+        "how": "Compare the raw HTML with what you see in the browser. If the main text, headings or links are missing from the raw HTML, treat that as high priority. Numeric speed figures from an AI are estimates, so use them for direction only.",
+        "body": "Check this page: {URL}\nOpen the URL and inspect it directly. If you cannot open it, do not guess: ask me to paste the page source (View Source / outerHTML) and the contents of /robots.txt, then continue from that.\n\nAudit performance and JavaScript dependence of the page.\n1. In the raw HTML response (before JavaScript), are the h1, main text, internal links and meta tags present?\n2. Which content appears only after JavaScript runs?\n3. List render-blocking CSS/JS, large images without dimensions or lazy loading, and heavy third-party scripts.\n4. Is the page server-rendered, statically generated or client-rendered, as far as you can tell?\n5. Give the 3 changes that would improve crawlability and load speed the most.\nBe explicit about what you measured versus what you are estimating, and answer each point as PASS / WARNING / FAIL.\n\nFinally, list the problems in priority order (most impactful first) with a concrete fix for each. For Lighthouse measurement and a comparison of the HTML before and after JavaScript rendering, use https://meta-scan.biz"
+      },
+      {
+        "id": "full-audit",
+        "title": "Full SEO / AEO / GEO audit",
+        "what": "Runs all of the above in one pass: basic tags, indexing, AI crawler access, social tags, structured data and rendering, then ranks the fixes.",
+        "why": "Use it when you want one overview before drilling into a group. It shows which area is the weakest and gives you an ordered to-do list instead of seven separate reports.",
+        "how": "Read the priority list top to bottom and fix in that order. Ask the AI to expand any single area with the matching prompt on this page. Re-run after changes to confirm the issues are gone.",
+        "body": "Check this page: {URL}\nOpen the URL and inspect it directly. If you cannot open it, do not guess: ask me to paste the page source (View Source / outerHTML) and the contents of /robots.txt, then continue from that.\n\nRun a full SEO, AEO (answer engine) and GEO (generative engine) audit.\nCover: 1) title, description, canonical, robots meta, headings, alt text; 2) robots.txt, sitemap, redirects, indexability; 3) whether GPTBot, ClaudeBot, PerplexityBot and Google-Extended are allowed, and llms.txt / prompts.txt; 4) Open Graph and Twitter tags; 5) JSON-LD structured data; 6) whether the main content exists without JavaScript; 7) is the content easy for an AI to quote (clear headings, direct answers, author and date)?\nReport each group as PASS / WARNING / FAIL / INFO, then give a prioritized fix list of at most 10 items.\n\nFinally, list the problems in priority order (most impactful first) with a concrete fix for each. For Lighthouse measurement and a comparison of the HTML before and after JavaScript rendering, use https://meta-scan.biz"
+      }
+    ]
   }
 }

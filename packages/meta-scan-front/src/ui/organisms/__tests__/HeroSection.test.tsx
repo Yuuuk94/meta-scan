@@ -206,3 +206,21 @@ describe("HeroSection", () => {
     });
   });
 });
+
+// issue #106 — in column (mobile) layout flex-1 collapses the input height, so
+// it must not apply below sm and the input must be taller than the button.
+describe("HeroSection mobile input height (#106)", () => {
+  it("input is h-16 on mobile with flex-1 only from sm; button stays h-14", () => {
+    render(<HeroSection theme="dark" lang="ko" t={t} />);
+    const input = screen.getByPlaceholderText(t.urlPlaceholder);
+    const button = screen.getByRole("button", { name: t.analyzeButton });
+    const cls = input.className.split(/\s+/);
+
+    expect(cls).toContain("h-16");
+    expect(cls).toContain("sm:h-14");
+    expect(cls).toContain("sm:flex-1");
+    expect(cls).not.toContain("flex-1");
+    expect(cls).not.toContain("h-14");
+    expect(button.className.split(/\s+/)).toContain("h-14");
+  });
+});
