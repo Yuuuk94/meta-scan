@@ -44,4 +44,13 @@ describe("RootHeader menu labels (#98)", () => {
       `/${lang}/prompts`,
     );
   });
+
+  it("Prompts link comes before Blog (#106)", async () => {
+    await renderHeader("en");
+    const prompts = screen.getByRole("link", { name: "Prompts" });
+    const blog = screen.getByRole("link", { name: "Blog" });
+    expect(
+      prompts.compareDocumentPosition(blog) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 });
