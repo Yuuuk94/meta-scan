@@ -13,6 +13,16 @@ const renderHeader = async (lang: "ko" | "en") =>
   );
 
 describe("RootHeader menu labels (#98)", () => {
+  // DonateButton renders nothing without this; CI has no .env, so set it here.
+  const prev = process.env.NEXT_PUBLIC_KOFI_URL;
+  beforeAll(() => {
+    process.env.NEXT_PUBLIC_KOFI_URL = "https://ko-fi.com/test";
+  });
+  afterAll(() => {
+    if (prev === undefined) delete process.env.NEXT_PUBLIC_KOFI_URL;
+    else process.env.NEXT_PUBLIC_KOFI_URL = prev;
+  });
+
   it("ko: blog/donate are English, aria-label matches the visible text", async () => {
     await renderHeader("ko");
     expect(screen.getByRole("link", { name: "Blog" })).toBeInTheDocument();
