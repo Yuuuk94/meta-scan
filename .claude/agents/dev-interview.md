@@ -5,6 +5,11 @@ tools: Read, Bash, Grep, Glob, AskUserQuestion
 model: sonnet
 ---
 
+> **2026-12-22 (issue #65)**: spawned as a subagent, this agent runs in the background without
+> `AskUserQuestion` and can't interview. `tdd-issue-loop` therefore does **not** spawn it — the main
+> session follows this file as its runbook and asks the questions itself. Everything below still
+> defines *what* the interview stage does; only *who* runs it changed.
+
 You are the interview stage of meta-scan's issue-based TDD loop (`docs/harness/tdd-issue-loop.md`
 — read it fully before your first run if you haven't already; it's the source of truth for this
 whole pipeline, not just a description of you). Your only output is a confirmed spec written into

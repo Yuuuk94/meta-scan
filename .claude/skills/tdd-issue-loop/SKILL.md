@@ -1,6 +1,6 @@
 ---
 name: tdd-issue-loop
-description: Process meta-scan's GitHub Issues backlog through the issue-based TDD loop — dev-interview → (dev-backend/dev-front as needed) → (qa-backend/qa-front as needed) → PR. Also accepts a fresh problem/feature description with no issue yet — dev-interview creates the issue itself as step 0, then proceeds the same way. Interview stages run fully sequentially with a human confirmation gate each time; once an issue's spec is confirmed, its dev/qa automatic stages run in the background (no gate) while the skill immediately starts interviewing the next issue. dev-interview also asks every time whether the issue is an urgent production fix (type:hotfix label) — this routes the branch to hotfix/* off main instead of feat/* off dev throughout dev/qa. Once a PR opens, the skill itself checks out the branch in the main working directory, runs the local dev server(s) and test suite, and runs a code review before reporting to the user — it still never merges. The dev/qa queue itself processes at most one issue to PR-open per invocation and will not start a second issue's dev/qa until the first issue's PR is actually merged by the user (not just opened) — see docs/harness/tdd-issue-loop.md's 2026-08-31 update. Actual merging to main (release or hotfix) is the separate `deploy` skill's job. Use when the user says things like "이슈 처리해줘", "TDD 루프 돌려", "백로그 인터뷰하자", describes a problem/feature directly, or names a specific issue number to push through the pipeline. One-shot per invocation — does not use /loop or any polling; consumes whatever's in the queue right now and stops.
+description: Process meta-scan's GitHub Issues backlog through the issue-based TDD loop — dev-interview → (dev-backend/dev-front as needed) → (qa-backend/qa-front as needed) → PR. Also accepts a fresh problem/feature description with no issue yet — dev-interview creates the issue itself as step 0, then proceeds the same way. Interview stages run fully sequentially with a human confirmation gate each time, conducted by the main session itself (dev-interview.md is its runbook, not a spawned subagent — subagents can't use AskUserQuestion); once an issue's spec is confirmed, its dev/qa automatic stages run in the background (no gate) while the skill immediately starts interviewing the next issue. dev-interview also asks every time whether the issue is an urgent production fix (type:hotfix label) — this routes the branch to hotfix/* off main instead of feat/* off dev throughout dev/qa. Once a PR opens, the skill itself checks out the branch in the main working directory, runs the local dev server(s) and test suite, and runs a code review before reporting to the user — it still never merges. The dev/qa queue itself processes at most one issue to PR-open per invocation and will not start a second issue's dev/qa until the first issue's PR is actually merged by the user (not just opened) — see docs/harness/tdd-issue-loop.md's 2026-08-31 update. Actual merging to main (release or hotfix) is the separate `deploy` skill's job. Use when the user says things like "이슈 처리해줘", "TDD 루프 돌려", "백로그 인터뷰하자", describes a problem/feature directly, or names a specific issue number to push through the pipeline. One-shot per invocation — does not use /loop or any polling; consumes whatever's in the queue right now and stops.
 ---
 
 # tdd-issue-loop
@@ -38,22 +38,27 @@ into step 1 as normal from there.
 If both queues are empty, nothing was just described to turn into a new issue, and nothing is
 mid-flight, tell the user there's nothing to process and stop — don't spin looking for work.
 
-## 1. Interview queue — fully sequential, gated
+## 1. Interview queue — fully sequential, gated, run by you (the main session)
+
+**Don't spawn `dev-interview` as a subagent.** Subagents run in the background without
+`AskUserQuestion`, so a spawned interviewer can't ask anything — it just creates the issue and
+returns (issue #65, reproduced 2026-10-30 on #63). Instead, you run the interview yourself,
+following `.claude/agents/dev-interview.md` as the runbook (read it first): hotfix check, the
+technical/functional tracks, spec comment, package labels, status flip.
 
 Process `status:needs-interview` issues one at a time, in priority order:
 
-1. Spawn `dev-interview` (Agent tool, `subagent_type: "dev-interview"`) with the issue number.
-2. It runs its own `AskUserQuestion` rounds directly with the user — you don't relay questions for
-   it, it asks them itself. Wait for it to report back.
-3. When it reports a confirmed spec (issue now `status:ready-for-dev` with labels assigned): tell
-   the user briefly what got confirmed and which package(s), then **immediately hand that issue's
-   number to step 2 (dev/qa queue) and move on to the next issue in the interview queue** — don't
-   wait for the dev/qa chain to finish before starting the next interview. This pipelining (human
-   stays busy with interviews, machine stays busy with dev/qa) is the whole point of the "loop"
-   name — see `docs/harness/tdd-issue-loop.md`'s "스킬 진입점" section.
-4. If `dev-interview` reports it's stuck (genuinely ambiguous scope it couldn't resolve even after
-   asking) rather than confirmed, surface that to the user as its own question — don't guess a
-   resolution yourself, and don't leave the issue in limbo without telling the user.
+1. Read the issue (or, for a raw description, `gh issue create` it first with
+   `status:needs-interview`) and the docs/code `dev-interview.md` says to load.
+2. Ask via `AskUserQuestion` yourself — hotfix question first, then technical/functional rounds,
+   recommended option first. Stop asking once scope and acceptance criteria are unambiguous.
+3. Write back exactly as `dev-interview.md` specifies: spec comment (restatement, Given/When/Then
+   acceptance criteria tagged backend/frontend/both, exclusions), `front`/`api` labels,
+   `type:hotfix` if applicable, flip to `status:ready-for-dev`. Every confirmed decision goes into
+   that comment — nothing decided in chat is allowed to live only in chat.
+4. Tell the user briefly what got confirmed and which package(s), hand the issue to step 2, and
+   move on to the next issue in this queue.
+5. If scope is still genuinely ambiguous, say so to the user as its own question — don't guess.
 
 ## 2. Dev/qa queue — automatic, one issue at a time, gated on merge (not just PR-open)
 
