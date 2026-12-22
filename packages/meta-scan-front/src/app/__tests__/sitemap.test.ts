@@ -57,4 +57,14 @@ describe("sitemap", () => {
       }
     });
   });
+
+  it("includes /ko/prompts and /en/prompts with ko/en alternates (#103)", () => {
+    for (const l of ["ko", "en"]) {
+      const e = sitemap().find((x) => x.url === `${siteUrl}/${l}/prompts`);
+      expect(e?.alternates?.languages).toEqual({
+        ko: `${siteUrl}/ko/prompts`,
+        en: `${siteUrl}/en/prompts`,
+      });
+    }
+  });
 });
