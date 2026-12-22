@@ -114,7 +114,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "Next.js라면 페이지별 `generateMetadata`에서 `openGraph`를 반환하면 되고, 워드프레스라면 SEO 플러그인이 글 제목과 요약으로 자동 생성해 줍니다. META_SCAN의 '미리보기' 카드에서는 실제로 카카오톡·구글·X에서 어떻게 보일지 모형으로 보여주고, 태그 누락과 이미지 크기를 함께 확인합니다.",
+          text: "Next.js라면 페이지별 `generateMetadata`에서 `openGraph`를 반환하면 되고, 워드프레스라면 SEO 플러그인이 글 제목과 요약으로 자동 생성해 줍니다. META_SCAN의 '미리보기' 카드에서는 실제로 카카오톡·구글·X에서 어떻게 보일지 모형으로 보여주고, 태그 누락과 이미지 크기를 함께 확인합니다. 함께 보면 좋은 글: [구글에 안 나올 때 확인할 7가지](/ko/blog/site-not-on-google), [SEO·AEO·GEO 차이](/ko/blog/seo-aeo-geo)를 참고하세요.",
         },
       ],
     },

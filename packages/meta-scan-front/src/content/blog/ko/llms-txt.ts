@@ -97,7 +97,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "솔직하게 말하면, llms.txt를 둔다고 AI 검색 노출이 올라간다는 근거는 아직 약합니다. 구글은 AI 기능(AI 개요 등)에 노출되기 위해 별도의 AI용 텍스트 파일이나 특별한 마크업이 필요하지 않다고 안내하고 있습니다.",
+          text: "솔직하게 말하면, llms.txt를 둔다고 [AI 검색](/ko/blog/ai-search-citation) 노출이 올라간다는 근거는 아직 약합니다. 구글은 AI 기능(AI 개요 등)에 노출되기 위해 별도의 AI용 텍스트 파일이나 특별한 마크업이 필요하지 않다고 안내하고 있습니다.",
         },
         {
           type: "p",
@@ -105,7 +105,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "AI 검색 노출에 실제로 더 큰 영향을 주는 것은 따로 있습니다. AI 크롤러를 robots.txt에서 막지 않는 것, 본문이 자바스크립트 없이도 HTML에 들어 있는 것, 질문에 바로 답하는 문단과 FAQ, 구조화 데이터입니다. META_SCAN의 'AI 신호' 카드는 이 항목들을 함께 확인합니다.",
+          text: "AI 검색 노출에 실제로 더 큰 영향을 주는 것은 따로 있습니다. AI 크롤러를 robots.txt에서 막지 않는 것, 본문이 자바스크립트 없이도 HTML에 들어 있는 것, 질문에 바로 답하는 문단과 FAQ, 구조화 데이터입니다. META_SCAN의 'AI 신호' 카드는 이 항목들을 함께 확인합니다. 함께 보면 좋은 글: [robots.txt 확인법](/ko/blog/robots-txt)를 참고하세요.",
         },
       ],
     },

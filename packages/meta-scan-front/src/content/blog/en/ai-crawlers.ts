@@ -35,7 +35,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "Google-Extended and Applebot-Extended aren't separate crawlers but robots.txt control tokens. Googlebot and Applebot do the fetching; the token only decides whether that data may be used for generative AI. Blocking Google-Extended therefore has no effect on Google Search visibility or ranking.",
+          text: "Google-Extended and Applebot-Extended aren't separate crawlers but [robots.txt](/en/blog/robots-txt) control tokens. Googlebot and Applebot do the fetching; the token only decides whether that data may be used for generative AI. Blocking Google-Extended therefore has no effect on Google Search visibility or ranking.",
         },
       ],
     },
@@ -90,7 +90,7 @@ export const post: BlogPost = {
         {
           type: "callout",
           label: "Watch out",
-          text: "The opposite also happens. CDNs such as Cloudflare offer one-click AI crawler blocking and may enable it by default on newly added domains. If robots.txt allows AI crawlers but you never show up in AI search, check your CDN settings.",
+          text: "The opposite also happens. CDNs such as Cloudflare offer one-click AI crawler blocking and may enable it by default on newly added domains. If robots.txt allows AI crawlers but you never show up in [AI search](/en/blog/ai-search-citation), check your CDN settings.",
         },
       ],
     },

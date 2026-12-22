@@ -8,7 +8,7 @@ interface RootHeaderProps extends DefaultProps {
   ready: ServiceReadyStatus;
 }
 
-export const RootHeader = async ({ theme, lang, ready }: RootHeaderProps) => {
+export const RootHeader = async ({ lang, ready }: RootHeaderProps) => {
   const t = (await getDictionary(lang)).head;
 
   return (
@@ -41,7 +41,7 @@ export const RootHeader = async ({ theme, lang, ready }: RootHeaderProps) => {
           >
             {t.blog}
           </Link>
-          <ToggleSetting theme={theme} lang={lang} t={t} />
+          <ToggleSetting lang={lang} t={t} />
           <ServiceStatus ready={ready} />
           <DonateButton label={t.donate} ariaLabel={t.donateAriaLabel} />
         </div>

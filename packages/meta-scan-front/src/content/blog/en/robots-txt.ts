@@ -117,7 +117,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "Crawler names and policies change, so confirm them in each company's documentation. A fuller list is in [AI crawler settings](/en/blog/ai-crawlers). META_SCAN's AI signals card checks whether these rules block AI search visibility.",
+          text: "Crawler names and policies change, so confirm them in each company's documentation. A fuller list is in [AI crawler settings](/en/blog/ai-crawlers). META_SCAN's AI signals card checks whether these rules block [AI search](/en/blog/ai-search-citation) visibility.",
         },
       ],
     },

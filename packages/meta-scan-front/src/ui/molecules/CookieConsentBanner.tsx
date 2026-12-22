@@ -8,7 +8,7 @@ import { Button } from "@/ui/atoms/Button";
 // and button labels are passed in so this could be reused for a non-GA4
 // consent purpose later without changes.
 interface CookieConsentBannerProps {
-  theme: Theme;
+  theme?: Theme;
   message: string;
   acceptLabel: string;
   rejectLabel: string;

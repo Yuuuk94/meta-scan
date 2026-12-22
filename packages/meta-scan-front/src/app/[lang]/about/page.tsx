@@ -3,7 +3,7 @@ import Link from "next/link";
 import { blogAuthorName } from "@/constans";
 import { getDictionary } from "@/dictionaries";
 import { getPageMetadata } from "@/services/getPageMetadata";
-import { getSiteSetting } from "@/utils/siteSetting";
+import { toLang } from "@/services/toLang";
 
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "yuuuk94@gmail.com";
 const githubUrl = "https://github.com/Yuuuk94/meta-scan";
@@ -18,8 +18,12 @@ export async function generateMetadata({
 }
 
 // issue #76 — who builds META_SCAN and why (AdSense / E-E-A-T trust page).
-export default async function AboutPage() {
-  const { lang } = await getSiteSetting();
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const lang = toLang((await params).lang);
   const t = (await getDictionary(lang)).about;
 
   return (

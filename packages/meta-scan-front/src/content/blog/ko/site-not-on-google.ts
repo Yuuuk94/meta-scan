@@ -69,7 +69,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "사이트맵(`sitemap.xml`)은 \"우리 사이트에는 이런 페이지들이 있다\"고 검색엔진에 알려주는 목록입니다. 없어도 링크를 따라 찾아오긴 하지만, 외부 링크가 거의 없는 새 사이트는 구글이 페이지를 발견하는 것 자체가 느립니다.",
+          text: "[사이트맵](/ko/blog/sitemap-xml)(`sitemap.xml`)은 \"우리 사이트에는 이런 페이지들이 있다\"고 검색엔진에 알려주는 목록입니다. 없어도 링크를 따라 찾아오긴 하지만, 외부 링크가 거의 없는 새 사이트는 구글이 페이지를 발견하는 것 자체가 느립니다.",
         },
         {
           type: "list",
@@ -138,7 +138,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN의 '색인' 카드는 위 항목 중 robots.txt, 사이트맵, canonical, noindex를 한 번에 확인합니다. 나머지(서치콘솔 상태, 콘텐츠 품질)는 직접 봐야 하는 영역입니다.",
+          text: "META_SCAN의 '색인' 카드는 위 항목 중 robots.txt, 사이트맵, [canonical](/ko/blog/canonical-tag), noindex를 한 번에 확인합니다. 나머지(서치콘솔 상태, 콘텐츠 품질)는 직접 봐야 하는 영역입니다.",
         },
       ],
     },

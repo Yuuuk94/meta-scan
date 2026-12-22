@@ -42,7 +42,7 @@ export const post: BlogPost = {
           type: "list",
           items: [
             "크롤링: robots.txt가 막고 있지 않은가, 서버가 정상 응답하는가",
-            "색인: noindex·canonical이 의도대로인가, 사이트맵이 있는가",
+            "색인: [noindex](/ko/blog/noindex-check)·canonical이 의도대로인가, 사이트맵이 있는가",
             "이해: 페이지마다 고유한 title과 description, 의미 있는 헤딩 구조",
             "경험: 모바일 대응, 속도(Lighthouse 성능 점수)",
           ],
@@ -58,7 +58,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "사람들은 AI에게 문장으로 묻습니다. \"robots.txt 확인하는 법\", \"OG 이미지 크기 몇이야\" 같은 질문에 내 페이지가 첫 문단에서 바로 답하고 있다면 인용될 가능성이 높아집니다.",
+          text: "사람들은 AI에게 문장으로 묻습니다. \"[robots.txt](/ko/blog/robots-txt) 확인하는 법\", \"OG 이미지 크기 몇이야\" 같은 질문에 내 페이지가 첫 문단에서 바로 답하고 있다면 인용될 가능성이 높아집니다.",
         },
         {
           type: "list",
@@ -88,7 +88,7 @@ export const post: BlogPost = {
           items: [
             "누가 썼는지 분명하다 (작성자, 소개 페이지, 연락처)",
             "근거가 있다 (공식 문서 링크, 출처가 명시된 수치)",
-            "사이트·브랜드 정보가 일관된다 (Organization 구조화 데이터, 같은 이름과 설명)",
+            "사이트·브랜드 정보가 일관된다 (Organization [구조화 데이터](/ko/blog/json-ld-basics), 같은 이름과 설명)",
             "본문이 HTML에 바로 들어 있다 (자바스크립트 의존도가 낮다)",
             "AI 검색용 크롤러(OAI-SearchBot, PerplexityBot 등)를 막지 않는다",
           ],

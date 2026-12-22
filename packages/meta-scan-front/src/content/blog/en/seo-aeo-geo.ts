@@ -36,12 +36,12 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "AI search products crawl pages or query search indexes before they answer. If crawlers are blocked, the page isn't indexed, or the main text only appears after JavaScript runs, AI systems struggle to read it too.",
+          text: "AI search products crawl pages or query search indexes before they answer. If crawlers are blocked, the page [isn't indexed](/en/blog/site-not-on-google), or the main text only appears after JavaScript runs, AI systems struggle to read it too.",
         },
         {
           type: "list",
           items: [
-            "Crawling: robots.txt doesn't block crawlers and the server answers normally",
+            "Crawling: [robots.txt](/en/blog/robots-txt) doesn't block crawlers and the server answers normally",
             "Indexing: noindex and canonical do what you intend, and a sitemap exists",
             "Understanding: a unique title and description per page, meaningful headings",
             "Experience: works on mobile, loads fast (Lighthouse performance)",
@@ -95,7 +95,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "There are AI-specific files such as llms.txt, but their effect isn't proven yet. Cover the five items above first.",
+          text: "There are AI-specific files such as [llms.txt](/en/blog/llms-txt), but their effect isn't proven yet. Cover the five items above first.",
         },
       ],
     },

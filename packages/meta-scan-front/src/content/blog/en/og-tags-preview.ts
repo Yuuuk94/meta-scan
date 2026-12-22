@@ -45,7 +45,7 @@ export const post: BlogPost = {
           type: "list",
           items: [
             "**Relative path**: `og:image` must be a full URL starting with `https://`. Many preview crawlers don't resolve paths against the page URL.",
-            "**Not reachable**: images behind a login, hotlink protection, or a folder blocked by robots.txt can't be fetched by preview crawlers either. Open the image URL in a private window.",
+            "**Not reachable**: images behind a login, hotlink protection, or a folder blocked by [robots.txt](/en/blog/robots-txt) can't be fetched by preview crawlers either. Open the image URL in a private window.",
             "**Size and ratio**: a landscape 1200×630 pixels (about 1.91:1) is the safest choice. Too small and you get a tiny thumbnail; too heavy and the fetch can fail.",
             "**Tags injected by JavaScript**: most preview crawlers don't run JavaScript. Tags added to `<head>` on the client won't be seen; they must be in the server-rendered HTML.",
           ],
@@ -114,7 +114,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "In Next.js, return `openGraph` from each page's `generateMetadata`; in WordPress, SEO plugins generate it from the post title and excerpt. META_SCAN's Previews card shows mock-ups of how the link will look in Google, X and messaging apps, and checks for missing tags and image size.",
+          text: "In Next.js, return `openGraph` from each page's `generateMetadata`; in WordPress, SEO plugins generate it from the post title and excerpt. META_SCAN's Previews card shows mock-ups of how the link will look in Google, X and messaging apps, and checks for missing tags and image size. Related reading: [why a site isn't showing on Google](/en/blog/site-not-on-google).",
         },
       ],
     },

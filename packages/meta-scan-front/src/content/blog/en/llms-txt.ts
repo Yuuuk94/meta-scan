@@ -75,7 +75,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "The simplest option is a static file. If your site keeps adding pages, though, a hand-maintained file goes stale quickly, so generating it at build time like a sitemap is better.",
+          text: "The simplest option is a static file. If your site keeps adding pages, though, a hand-maintained file goes stale quickly, so generating it at build time like a [sitemap](/en/blog/sitemap-xml) is better.",
         },
         {
           type: "table",
@@ -97,7 +97,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "To be candid, there is little evidence yet that llms.txt improves AI search visibility. Google says no special AI text files or markup are needed to appear in AI features such as AI Overviews.",
+          text: "To be candid, there is little evidence yet that llms.txt improves [AI search](/en/blog/ai-search-citation) visibility. Google says no special AI text files or markup are needed to appear in AI features such as AI Overviews.",
         },
         {
           type: "p",
@@ -105,7 +105,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "What matters more for AI search: not blocking AI crawlers in robots.txt, having the main text in the HTML without JavaScript, answer-first paragraphs and FAQs, and structured data. META_SCAN's AI signals card checks these together.",
+          text: "What matters more for AI search: not blocking AI crawlers in [robots.txt](/en/blog/robots-txt), having the main text in the HTML without JavaScript, answer-first paragraphs and FAQs, and structured data. META_SCAN's AI signals card checks these together.",
         },
       ],
     },

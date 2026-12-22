@@ -109,7 +109,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "이런 페이지에는 `noindex, follow`를 쓰면 페이지 자체는 색인하지 않되, 그 안의 링크는 따라가 다른 페이지를 발견하게 할 수 있습니다.",
+          text: "이런 페이지에는 `noindex, follow`를 쓰면 페이지 자체는 색인하지 않되, 그 안의 링크는 따라가 다른 페이지를 발견하게 할 수 있습니다. 함께 보면 좋은 글: [구글에 안 나올 때 확인할 7가지](/ko/blog/site-not-on-google), [robots.txt 확인법](/ko/blog/robots-txt)를 참고하세요.",
         },
       ],
     },

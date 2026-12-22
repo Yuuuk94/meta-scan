@@ -112,7 +112,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "In Next.js (App Router), the documented approach is to render `<script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />` in the page component. Keeping a separate function that builds the object from your content makes it easy to test. In WordPress, most SEO plugins add Article, Organization and BreadcrumbList automatically.",
+          text: "In Next.js (App Router), the documented approach is to render `<script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />` in the page component. Keeping a separate function that builds the object from your content makes it easy to test. In WordPress, most SEO plugins add Article, Organization and BreadcrumbList automatically. Related reading: [getting cited by AI search](/en/blog/ai-search-citation), [SEO vs AEO vs GEO](/en/blog/seo-aeo-geo).",
         },
       ],
     },

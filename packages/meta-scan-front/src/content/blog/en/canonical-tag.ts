@@ -84,7 +84,7 @@ export const post: BlogPost = {
         { type: "h3", text: "Canonical combined with noindex" },
         {
           type: "p",
-          text: "\"Another URL is preferred\" (canonical) and \"don't index this page\" (noindex) say different things. Together they send mixed signals. Use canonical to consolidate duplicates and noindex to remove a page; pick one.",
+          text: "\"Another URL is preferred\" (canonical) and \"don't index this page\" ([noindex](/en/blog/noindex-check)) say different things. Together they send mixed signals. Use canonical to consolidate duplicates and noindex to remove a page; pick one.",
         },
         { type: "h3", text: "Translations pointing to one language" },
         {
@@ -104,7 +104,7 @@ export const post: BlogPost = {
           type: "list",
           items: [
             "Do internal links point to a different URL than the canonical (for example, with a trailing slash)?",
-            "Does the sitemap list non-canonical URLs?",
+            "Does the [sitemap](/en/blog/sitemap-xml) list non-canonical URLs?",
             "Is the canonical target a 404, a redirect, or noindex?",
             "Are the two pages actually near-identical? Google may ignore a canonical between very different pages.",
           ],

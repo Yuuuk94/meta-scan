@@ -1,21 +1,22 @@
 "use client";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { Languages, Moon, Sun } from "lucide-react";
 import { Button } from "@/ui/atoms/Button";
 import { allowLanguages, allowTheme, langKey, themeKey } from "@/constans";
 import { setDocumentCookies } from "@/utils/cookies";
 
-export const ToggleSetting = ({ theme, lang, t }: DefaultPageProps) => {
+// issue #94 — the theme is not a server prop anymore (static pages): the icon
+// swaps via the `dark:` variant and the toggle reads the live <html data-theme>.
+export const ToggleSetting = ({ lang, t }: DefaultPageProps) => {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   const setTheme = () => {
     if (pathname.includes("/request")) return;
-    const next = allowTheme.filter((a) => a != theme)[0];
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = allowTheme.filter((a) => a != current)[0];
     document.documentElement.setAttribute("data-theme", next);
     setDocumentCookies(themeKey, next);
-    router.refresh();
   };
 
   const setLang = () => {
@@ -24,7 +25,9 @@ export const ToggleSetting = ({ theme, lang, t }: DefaultPageProps) => {
     setDocumentCookies(langKey, next);
     const segments = pathname.split("/");
     segments[1] = next;
-    router.push(segments.join("/") + `?${searchParams}`);
+    // window.location (not useSearchParams) — that hook would force a
+    // Suspense/CSR bailout in the statically rendered header (issue #94).
+    router.push(segments.join("/") + window.location.search);
     router.refresh();
   };
 
@@ -38,11 +41,8 @@ export const ToggleSetting = ({ theme, lang, t }: DefaultPageProps) => {
         onClick={setTheme}
         className="text-muted-foreground hover:text-foreground"
       >
-        {theme === "dark" ? (
-          <Sun className="h-4 w-4" />
-        ) : (
-          <Moon className="h-4 w-4" />
-        )}
+        <Sun className="hidden h-4 w-4 dark:block" />
+        <Moon className="h-4 w-4 dark:hidden" />
       </Button>
       <Button
         variant="ghost"

@@ -36,7 +36,7 @@ export const post: BlogPost = {
             "**One H1 for the page topic**: use the article title or page name. Google says multiple H1s aren't a problem, but one keeps the topic clear and avoids accessibility warnings.",
             "**Don't skip levels**: jumping from H2 to H4 breaks the outline. If you need a smaller heading, shrink it with CSS and keep the level.",
             "**Not for styling**: don't use headings just to make text big, and don't fake real headings with bold `<div>`s; the structure disappears.",
-            "**Descriptive wording**: \"Basic syntax of robots.txt\" beats \"Overview\" or \"Misc\" for both search and AI citation.",
+            "**Descriptive wording**: \"Basic syntax of [robots.txt](/en/blog/robots-txt)\" beats \"Overview\" or \"Misc\" for both search and AI citation.",
             "**Match the title and H1**: when they say different things, Google is more likely to rewrite your search result title.",
           ],
         },
@@ -92,7 +92,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN compares the HTML the server sends first with the HTML after the browser runs JavaScript, and its AI signals card shows how much the content depends on JavaScript.",
+          text: "META_SCAN compares the HTML the server sends first with the HTML after the browser runs JavaScript, and its AI signals card shows how much the content depends on JavaScript. Related reading: [writing titles and meta descriptions](/en/blog/title-description).",
         },
       ],
     },

@@ -84,7 +84,7 @@ export const post: BlogPost = {
         { type: "h3", text: "canonical과 noindex를 같이 씀" },
         {
           type: "p",
-          text: "\"다른 주소가 대표다\"(canonical)와 \"이 페이지는 색인하지 마라\"(noindex)는 서로 다른 말입니다. 함께 쓰면 신호가 엇갈려 의도와 다르게 처리될 수 있습니다. 중복 정리는 canonical로, 검색에서 완전히 빼는 건 noindex로 하나만 고르세요.",
+          text: "\"다른 주소가 대표다\"(canonical)와 \"이 페이지는 색인하지 마라\"([noindex](/ko/blog/noindex-check))는 서로 다른 말입니다. 함께 쓰면 신호가 엇갈려 의도와 다르게 처리될 수 있습니다. 중복 정리는 canonical로, 검색에서 완전히 빼는 건 noindex로 하나만 고르세요.",
         },
         { type: "h3", text: "다국어 페이지가 한 언어를 가리킴" },
         {

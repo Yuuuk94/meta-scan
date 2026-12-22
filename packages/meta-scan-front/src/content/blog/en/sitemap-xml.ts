@@ -45,7 +45,7 @@ export const post: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "A sitemap is a list that says \"please index these URLs\". Mixing in URLs you don't want indexed sends conflicting signals, which is why Search Console shows warnings like \"Submitted URL marked 'noindex'\".",
+          text: "A sitemap is a list that says \"please index these URLs\". Mixing in URLs you don't want indexed sends conflicting signals, which is why Search Console shows warnings like \"Submitted URL marked '[noindex](/en/blog/noindex-check)'\".",
         },
         {
           type: "table",
@@ -114,7 +114,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "Google used to accept sitemap pings at `google.com/ping?sitemap=...`, but it retired that endpoint in 2023. Today the supported routes are robots.txt, Search Console submission and an accurate lastmod.",
+          text: "Google used to accept sitemap pings at `google.com/ping?sitemap=...`, but it retired that endpoint in 2023. Today the supported routes are [robots.txt](/en/blog/robots-txt), Search Console submission and an accurate lastmod.",
         },
       ],
     },
