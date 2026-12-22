@@ -41,6 +41,13 @@ export const RootHeader = async ({ lang, ready }: RootHeaderProps) => {
           >
             {t.blog}
           </Link>
+          {/* issue #103 — copy-ready AI audit prompts. */}
+          <Link
+            href={`/${lang}/prompts`}
+            className="mr-2 hidden text-sm font-bold text-foreground hover:text-accent sm:inline"
+          >
+            {t.prompts}
+          </Link>
           <ToggleSetting lang={lang} t={t} />
           <ServiceStatus ready={ready} />
           <DonateButton label={t.donate} ariaLabel={t.donateAriaLabel} />

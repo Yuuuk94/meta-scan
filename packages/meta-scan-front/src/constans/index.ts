@@ -41,7 +41,7 @@ export const siteUrl = process.env.NEXT_PUBLIC_META_SCAN_URL;
 // (`/scan`, `/request-scan`, `/scan/:id`) are noindex and excluded (issue
 // #76 — AdSense low-value-content rejection); blog posts are added
 // separately from the post registry.
-export const siteRoutes = ["", "/about", "/privacy", "/terms"];
+export const siteRoutes = ["", "/about", "/privacy", "/terms", "/prompts"];
 
 // Site blog author (issue #76) — shown in the author box and Article JSON-LD.
 export const blogAuthorName = "Yuuuk94";
