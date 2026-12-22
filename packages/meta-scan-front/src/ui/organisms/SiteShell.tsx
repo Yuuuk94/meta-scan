@@ -1,10 +1,8 @@
-import { Suspense } from "react";
 import { Big_Shoulders, IBM_Plex_Sans } from "next/font/google";
 import { RootHeader } from "@/ui/organisms/RootHeader";
 import { RootFooter } from "@/ui/organisms/RootFooter";
 import { AnalyticsGate } from "@/ui/organisms/AnalyticsGate";
 import { AutoAdsScript } from "@/ui/organisms/AutoAdsScript";
-import { Loading } from "@/ui/atoms/Loading";
 import { themeInitScript } from "@/services/themeInitScript";
 import { getDictionary } from "@/dictionaries";
 
@@ -58,7 +56,7 @@ export async function SiteShell({
         <div className="min-h-screen bg-background">
           <RootHeader lang={lang} ready={ready} />
           <main className="min-h-screen">
-            <Suspense fallback={<Loading />}>{children}</Suspense>
+            {children}
           </main>
           <RootFooter lang={lang} ready={ready} />
           {/* issue #19 analytics-integration — GA4, gated on
