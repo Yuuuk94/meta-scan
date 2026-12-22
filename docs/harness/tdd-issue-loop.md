@@ -38,6 +38,14 @@
 > 별도 `deploy` 스킬(`.claude/skills/deploy/SKILL.md`, `docs/harness/deploy-skill.md`)의 몫으로
 > 분리함.
 >
+> **2026-12-22 수정 (이슈 #65)**: `dev-interview`를 서브에이전트로 스폰하면 백그라운드로 실행돼
+> `AskUserQuestion`을 쓸 수 없어 인터뷰가 불가능했음(2026-10-30 #63에서 재현). 그래서 인터뷰는
+> **메인 세션이 직접** 진행하고, `.claude/agents/dev-interview.md`는 스폰 대상이 아니라 메인 세션이
+> 따르는 절차서(runbook)로 씀 — 질문·스펙 코멘트·라벨 부여 내용은 그대로, 실행 주체만 바뀜.
+> 확정 사항은 전부 이슈 코멘트에 남겨야 함(대화에만 남기지 않음). #94~#98에서 이미 이 방식으로
+> 운영 중이던 것을 문서화함. 아래 표/흐름도의 `dev-interview`는 "메인 세션이 수행하는 인터뷰
+> 단계"로 읽을 것.
+>
 > **이슈는 수직 슬라이싱(기능 단위)으로 쪼갭니다.** 하나의 이슈는 "프론트 이슈"/"백엔드 이슈"가
 > 아니라 사용자에게 의미 있는 기능 하나(예: "AI Signals 카드가 실제 스캔 데이터를 pass/fail로
 > 보여준다")이고, 그 수용 기준은 보통 백엔드(신호 추출·판정)와 프론트(렌더링·취합)를 함께
@@ -95,7 +103,7 @@ TDD 개발 → 테스트 검증**을 거치는 루프를 스킬로 만들고 싶
 flowchart TD
   PERSON(["사람이 GitHub Issue 등록 (기능 설명만, 패키지 라벨 없이)"]) --> LBL["status:needs-interview (기본 라벨)"]
   LBL --> INVOKE["사용자가 스킬을 수동 호출"]
-  INVOKE --> INTERVIEW["dev-interview agent"]
+  INVOKE --> INTERVIEW["인터뷰 단계 (메인 세션, dev-interview.md 절차)"]
 
   INTERVIEW -->|기술+기능 질문, AskUserQuestion| GATE{{"사람 컨펌"}}
   GATE -- 재질문 --> INTERVIEW
