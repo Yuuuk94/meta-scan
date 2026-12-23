@@ -174,7 +174,7 @@ export const MobileMenuPanel = ({ lang, t, ready }: PanelProps) => {
           <Button
             asChild
             variant="support"
-            className="h-12 w-full text-[13px] font-bold tracking-[.04em]"
+            className="mt-4 h-12 w-full text-[13px] font-bold tracking-[.04em]"
           >
             <a
               href={kofi}

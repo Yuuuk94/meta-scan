@@ -57,7 +57,10 @@ export const RootHeader = async ({ lang, ready }: RootHeaderProps) => {
             </Link>
             <ToggleSetting lang={lang} t={t} />
             <ServiceStatus ready={ready} />
-            <DonateButton label={t.donate} ariaLabel={t.donateAriaLabel} />
+            {/* extra space so the Ko-fi button doesn't crowd the status label */}
+            <div className="ml-3 flex">
+              <DonateButton label={t.donate} ariaLabel={t.donateAriaLabel} />
+            </div>
           </div>
         </div>
         <MobileMenuPanel lang={lang} t={t} ready={ready} />
