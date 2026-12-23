@@ -3,132 +3,163 @@ import type { BlogPost } from "../types";
 export const post: BlogPost = {
   slug: "json-ld-basics",
   lang: "en",
-  title: "Structured Data (JSON-LD) Basics: Article, FAQ, Org",
+  title: "Structured Data (JSON-LD) Basics for Marketers",
   description:
-    "JSON-LD lets search engines and AI read a page's type, author and dates. Common types, how to validate them, and what rich results to expect.",
+    "Structured data tells search engines and AI exactly who wrote a page, when, and what your company is called. What to expect and what to ask your developer.",
   publishedAt: "2026-11-12",
+  updatedAt: "2026-12-22",
   hub: "aiSignals",
   summary: [
-    "Structured data describes facts like \"this page is an article, written by this person, on this date\" using a shared vocabulary (Schema.org). Of the available formats, Google recommends JSON-LD in a `<script type=\"application/ld+json\">` tag.",
-    "Structured data doesn't raise rankings. It makes pages eligible for rich results (breadcrumbs, product prices and so on) and helps search engines and AI interpret the page correctly.",
+    "Structured data restates key facts about a page in a fixed, machine-readable format: \"this is a blog post, this person wrote it, this is our official company name and logo\". It uses a shared vocabulary called Schema.org, and Google recommends writing it in a format called JSON-LD.",
+    "Adding structured data won't lift your rankings. What it does is make pages eligible for enhanced results (rich results such as ratings, prices and breadcrumbs) and help search engines and AI interpret your brand and pages correctly.",
+    "Below: which types fit which pages, the rules to follow, and request text for your developer. To run the check with an AI assistant, use our [copy-ready AI prompts](/en/prompts).",
   ],
   sections: [
     {
-      heading: "What JSON-LD looks like",
+      heading: "The problem structured data solves",
       blocks: [
         {
           type: "p",
-          text: "JSON-LD can go anywhere in the HTML, usually in `<head>` or at the end of the body. `@context` names the vocabulary (Schema.org) and `@type` says what the data describes.",
-        },
-        {
-          type: "code",
-          text: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Article",\n  "headline": "How to Check robots.txt and 5 Common Mistakes",\n  "datePublished": "2026-11-12",\n  "dateModified": "2026-11-12",\n  "author": { "@type": "Person", "name": "Author Name" },\n  "publisher": { "@type": "Organization", "name": "META_SCAN.BIZ" }\n}\n</script>',
+          text: "A person looking at a page knows at once: \"this is a product page and it costs $30\", or \"this is a blog post from March\". Search engines and AI read the body text and infer the same, but inference can go wrong, especially when your company name appears in several spellings or a regular and a sale price sit side by side.",
         },
         {
           type: "p",
-          text: "Microdata and RDFa mix the markup into HTML attributes. JSON-LD stays separate from the visible markup, which makes it easier to maintain: your framework just serializes data to JSON.",
+          text: "Structured data is a way to write those facts down again with labels attached: \"official company name: X\", \"logo: this image\", \"official social profiles: these URLs\", \"published: 2026-11-11\". Visitors don't see it; it lives inside the page's HTML (its source code).",
         },
-      ],
-    },
-    {
-      heading: "The types you will use most",
-      blocks: [
         {
           type: "table",
-          head: ["Type", "Where", "Key properties"],
+          head: ["Term", "Plain meaning"],
           rows: [
-            ["Organization", "Home page", "name, url, logo, sameAs (official profiles)"],
-            ["WebSite", "Home page", "name, url"],
-            ["Article / BlogPosting", "Blog posts, news", "headline, datePublished, dateModified, author"],
-            ["BreadcrumbList", "Pages in a hierarchy", "itemListElement (position, name, item)"],
-            ["FAQPage", "Pages with a visible Q&A list", "mainEntity (Question, acceptedAnswer)"],
-            ["Product", "Product detail pages", "name, offers (price), aggregateRating"],
-            ["SoftwareApplication / WebApplication", "Tool or app pages", "name, applicationCategory, offers"],
+            ["Schema.org", "A shared vocabulary created by Google, Microsoft, Yahoo and Yandex: a list of labels such as Organization, Article and Product"],
+            ["JSON-LD", "One way of writing those labels, in a separate block kept apart from the visible page code, which makes it easy to maintain; Google recommends it"],
+            ["Rich results", "Search results with extra information attached, such as star ratings, prices or a breadcrumb trail"],
           ],
-        },
-        {
-          type: "p",
-          text: "META_SCAN's blog posts carry Article, BreadcrumbList and FAQPage; the home page carries WebApplication, WebSite and Organization. Pick what fits each page; more isn't better.",
         },
       ],
     },
     {
-      heading: "How much to expect from rich results",
+      heading: "What you can realistically expect",
       blocks: [
-        {
-          type: "p",
-          text: "Structured data was once sold as \"add it and your results get fancy\", but Google has narrowed rich results considerably over the past few years.",
-        },
         {
           type: "list",
           items: [
-            "**FAQ rich results**: since 2023 they are shown only for well-known, authoritative government and health sites. Other sites can add FAQPage but won't get the expandable questions in results.",
-            "**HowTo rich results**: discontinued in 2023.",
-            "**Still active**: breadcrumbs (BreadcrumbList), product price and reviews (Product), events, recipes, job postings and more still appear as rich results.",
+            "**Rankings**: Google says structured data is not a ranking factor. Adding it won't move you up.",
+            "**Rich results**: breadcrumbs (BreadcrumbList), product prices and reviews (Product), events, recipes and job postings can appear as rich results when the requirements are met. Google decides whether to show them.",
+            "**FAQ and HowTo were scaled back**: since 2023, FAQ rich results appear only for well-known, authoritative government and health sites, and HowTo rich results are no longer shown. For most sites, FAQPage markup won't expand questions in search results.",
+            "**Accurate interpretation**: facts such as your company name, logo, official social profiles and publish dates are stated plainly, leaving less room for misinterpretation.",
           ],
         },
         {
           type: "callout",
-          label: "Why add it anyway",
-          text: "Even without the FAQ rich result, FAQPage tells machines exactly which questions and answers the page contains. That can help answer engines find Q&A pairs, so if the page really has a FAQ, it is worth marking up.",
+          label: "And AI answers?",
+          text: "Google says no special structured data is needed to appear in AI features such as AI Overviews, and stresses that any structured data you use must match the visible content. So structured data isn't a switch that gets you into AI answers. It's better understood as support that keeps search engines and AI from misreading your information.",
         },
       ],
     },
     {
-      heading: "Rules to follow",
+      heading: "Which types fit which pages",
+      blocks: [
+        {
+          type: "p",
+          text: "You don't need every type, just the ones that match each page. The marketing or product decision is \"which facts do we want to state officially, on which pages\"; writing the code is the developer's job.",
+        },
+        {
+          type: "table",
+          head: ["Type", "Where", "What it states"],
+          rows: [
+            ["Organization", "Home page", "Official name, site URL, logo, official social profiles (sameAs)"],
+            ["WebSite", "Home page", "Site name and URL"],
+            ["Article / BlogPosting", "Blog posts, news", "Headline, published date, modified date, author"],
+            ["BreadcrumbList", "Pages in a hierarchy", "A trail like Home > Category > This page"],
+            ["FAQPage", "Pages with a visible Q&A list", "Question and answer pairs"],
+            ["Product", "Product detail pages", "Name, price, availability, review rating"],
+            ["SoftwareApplication / WebApplication", "Product or app pages", "Name, category, price"],
+          ],
+        },
+        {
+          type: "p",
+          text: "META_SCAN's blog posts carry Article, BreadcrumbList and FAQPage; the home page carries WebApplication, WebSite and Organization. If a page has a real, visible FAQ, FAQPage is still worth adding even without the rich result, because it tells machines clearly that the page contains these questions and answers.",
+        },
+      ],
+    },
+    {
+      heading: "What it looks like, and the rules",
+      blocks: [
+        {
+          type: "p",
+          text: "You won't write this yourself, but recognising it makes conversations with developers easier. A blog post's JSON-LD looks roughly like this:",
+        },
+        {
+          type: "code",
+          text: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Article",\n  "headline": "How to Check robots.txt and 5 Common Mistakes",\n  "datePublished": "2026-11-12",\n  "dateModified": "2026-12-22",\n  "author": { "@type": "Person", "name": "Author name" },\n  "publisher": { "@type": "Organization", "name": "META_SCAN.BIZ" }\n}\n</script>',
+        },
+        {
+          type: "list",
+          items: [
+            "**Match what's on screen**: reviews or FAQs that exist only in structured data, not on the page, break Google's policies and can lead to a manual action (a penalty applied by a Google reviewer).",
+            "**Unique values per page**: the same headline or date on every post is a common mistake. Generate values from each page's data.",
+            "**Fill required properties**: each type has properties Google requires; without them the page isn't eligible for rich results.",
+            "**Formats**: use international date format like '2026-11-12', and full 'https://' addresses for logos and images.",
+            "**One version of company facts**: keep the company name, logo and social profiles identical across the whole site.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "How to check it's working",
+      blocks: [
+        {
+          type: "table",
+          head: ["Tool", "What it tells you"],
+          rows: [
+            ["Google Rich Results Test", "Enter a URL to see the structured data Google detects, rich result eligibility and missing required fields"],
+            ["Schema Markup Validator", "Checks against the full Schema.org vocabulary, regardless of Google support"],
+            ["Search Console > Enhancements", "Valid and invalid pages per type across the whole site, over time"],
+          ],
+        },
+        {
+          type: "p",
+          text: "The Rich Results Test only needs a URL, so anyone can use it. META_SCAN's AI Signals card also shows whether a page has JSON-LD and which types it contains. For a deeper review with an AI assistant, copy the \"Structured data (JSON-LD)\" prompt from our copy-ready AI prompts page (Prompts in the top menu).",
+        },
+      ],
+    },
+    {
+      heading: "What to ask your developer",
       blocks: [
         {
           type: "list",
           items: [
-            "**Match the visible content**: reviews or FAQs that exist only in structured data violate Google's policies and can lead to a manual action.",
-            "**Different per page**: giving every article the same headline or date is a common bug. Generate it from page data.",
-            "**Fill required properties**: each type has properties Google requires; without them, the page isn't eligible.",
-            "**Date format**: use ISO 8601, like `2026-11-12` or `2026-11-12T09:00:00+09:00`.",
-            "**Full URLs**: url, logo and image take complete `https://` addresses.",
-          ],
-        },
-      ],
-    },
-    {
-      heading: "How to validate it",
-      blocks: [
-        {
-          type: "table",
-          head: ["Tool", "Use"],
-          rows: [
-            ["Google Rich Results Test", "Whether the page is eligible for Google rich results and has all required properties"],
-            ["Schema Markup Validator", "Checks against the full Schema.org vocabulary, regardless of Google support"],
-            ["Search Console > Enhancements", "Tracks valid and invalid items per type across the site"],
+            "Does the home page have Organization (official name, logo, social profiles) and WebSite?",
+            "Do blog and news posts get Article or BlogPosting (headline, published, modified, author) generated per post?",
+            "Do product pages have Product (name, price, availability) matching the values on screen?",
+            "Is FAQPage used only where a FAQ is visible, and nothing that isn't on screen?",
+            "After deploying, does the Rich Results Test show no errors?",
           ],
         },
         {
-          type: "p",
-          text: "Before release, run code or a URL through the Rich Results Test; after release, watch the Enhancements reports for new errors. META_SCAN's AI signals card also shows whether a page has JSON-LD and which types it contains.",
+          type: "callout",
+          label: "Request text you can send",
+          text: "Please add structured data (JSON-LD) so search engines and AI can read our company and content information accurately. On the home page: Organization (official name, logo, and the attached list of official social profiles) and WebSite. On blog posts: Article with headline, published date, modified date and author, generated per post. Values must match what's on the page. Once live, please share a screenshot of the Rich Results Test.",
         },
-      ],
-    },
-    {
-      heading: "Adding it in a framework",
-      blocks: [
         {
           type: "p",
-          text: "In Next.js (App Router), the documented approach is to render `<script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />` in the page component. Keeping a separate function that builds the object from your content makes it easy to test. In WordPress, most SEO plugins add Article, Organization and BreadcrumbList automatically. Related reading: [getting cited by AI search](/en/blog/ai-search-citation), [SEO vs AEO vs GEO](/en/blog/seo-aeo-geo).",
+          text: "To get cited in AI answers, the body text itself also needs to be easy to quote. Continue with [getting cited in AI search](/en/blog/ai-search-citation) and [SEO vs AEO vs GEO](/en/blog/seo-aeo-geo). Search result headlines and snippets are covered in [writing titles and meta descriptions](/en/blog/title-description).",
         },
       ],
     },
   ],
   faq: [
     {
-      q: "Does structured data improve rankings?",
-      a: "Google says structured data isn't a ranking factor. There can be an indirect effect when a rich result improves click-through.",
+      q: "Will structured data improve our rankings?",
+      a: "Google says it isn't a ranking factor. Rich results can raise click-through rates, which is an indirect benefit.",
     },
     {
-      q: "Can I have more than one JSON-LD block?",
-      a: "Yes. Use one script tag per type or combine them with `@graph`. Just avoid declaring the same fact differently in two places.",
+      q: "Without structured data, can we still appear in AI answers?",
+      a: "Yes. Google says no special structured data is needed for its AI features. Structured data helps convey facts accurately; the essentials are a page that can be indexed and content worth citing.",
     },
     {
-      q: "Do other search engines read JSON-LD?",
-      a: "Bing and other major engines support Schema.org structured data including JSON-LD. Which types produce rich results differs by engine, so check each one's documentation.",
+      q: "Can a page have more than one JSON-LD block?",
+      a: "Yes. You can split types into separate blocks or combine them in one. Just avoid stating the same fact two different ways.",
     },
   ],
   related: ["ai-search-citation", "seo-aeo-geo", "title-description"],
@@ -144,6 +175,10 @@ export const post: BlogPost = {
     {
       title: "Google Search Central Blog: Changes to HowTo and FAQ rich results (2023)",
       url: "https://developers.google.com/search/blog/2023/08/howto-faq-changes",
+    },
+    {
+      title: "Google Search Central: AI features and your website",
+      url: "https://developers.google.com/search/docs/appearance/ai-features",
     },
     { title: "Schema.org", url: "https://schema.org/" },
     { title: "Google Rich Results Test", url: "https://search.google.com/test/rich-results" },

@@ -5,48 +5,72 @@ export const post: BlogPost = {
   lang: "en",
   title: "What Is llms.txt? How to Make One, What to Expect",
   description:
-    "llms.txt is a Markdown summary of your site's key pages for AI tools. Format, an example, common mistakes, and an honest look at its effect.",
+    "llms.txt introduces your site's key pages to AI. What it is, whether it boosts visibility in AI answers, and how to request one from your developer.",
   publishedAt: "2026-11-12",
+  updatedAt: "2026-12-22",
   hub: "aiSignals",
   summary: [
-    "llms.txt is a Markdown file at your site root (`/llms.txt`) that tells AI models what the site is and where its important pages are. It was proposed in September 2024 by Jeremy Howard of Answer.AI.",
-    "It takes ten minutes to write and costs nothing. But it isn't an official standard yet, and few major AI search providers say they use it for ranking or citation. Make one with accurate expectations.",
+    "llms.txt is a short text file placed at `/llms.txt` on your site. It's a **welcome note** for AI: \"here's what this site is, and here are the pages that matter\". Jeremy Howard of Answer.AI proposed it in September 2024.",
+    "It's cheap to make and there's no downside. But it isn't an official standard yet, and few major AI search services have said publicly that they use it for visibility or citations. It's more accurate to treat it as a nice-to-have supporting signal than as a trick for boosting AI visibility.",
   ],
   sections: [
     {
-      heading: "Why the file exists",
+      heading: "llms.txt in plain words",
       blocks: [
         {
           type: "p",
-          text: "Web pages carry a lot of material unrelated to the content: navigation, ads, scripts. A model has a limited context window when it answers, so reading a whole site as raw HTML is wasteful.",
+          text: "Web pages carry a lot that has nothing to do with the content: menus, banners, ads, the code that draws the screen. An AI can only take in so much text at once when it writes an answer, so reading a whole site as-is is inefficient.",
         },
         {
           type: "p",
-          text: "The idea behind llms.txt is simple: alongside the HTML meant for people, offer a short summary and a list of key links in Markdown that is easy for AI to read. It is especially useful for well-structured sites like developer documentation.",
+          text: "The idea behind llms.txt is simple. Alongside the pages people see, keep one file with a short introduction and a list of key pages, written so AI can read it easily. Think of the welcome brochure at a reception desk. The LLM in the name stands for large language model, the technology behind AI tools like ChatGPT and Claude.",
+        },
+        {
+          type: "callout",
+          label: "Common confusion",
+          text: "llms.txt doesn't block or allow AI. Access control is robots.txt's job; llms.txt only introduces. For allowing or blocking AI crawlers, see [the AI crawler guide](/en/blog/ai-crawlers).",
         },
       ],
     },
     {
-      heading: "Format: a fixed order",
+      heading: "What it looks like: a fixed order",
       blocks: [
         {
           type: "p",
-          text: "The format proposed at llmstxt.org follows the order below. Only the H1 on the first line is required, but the rest is what makes the file useful.",
+          text: "The format proposed at llmstxt.org follows the order below. It's written in Markdown, a simple text notation: `#` is a main heading, `>` is a summary line, `-` is a list item. That's enough to read it.",
         },
         {
           type: "list",
           ordered: true,
           items: [
-            "`# Site name` (H1, required)",
-            "`> One- or two-sentence summary` (blockquote)",
-            "Optional paragraphs with more detail about the site",
-            "`## Section name` headings, each followed by a `- [Link title](URL): description` list",
-            "An `## Optional` section for links that can be skipped when context is short",
+            "`# Site name` (main heading, required)",
+            "`> One- or two-sentence summary` (what the site is)",
+            "Optional paragraphs with more detail",
+            "Lists under `## Group name` in the form `- [Page title](URL): one-line description`",
+            "An `## Optional` group: pages that can be skipped when space is short",
           ],
         },
         {
           type: "code",
-          text: "# META_SCAN.BIZ\n\n> Free SEO/AEO/GEO checker. Enter one URL to check meta tags,\n> robots.txt, sitemap, structured data, AI signals and Lighthouse.\n\n## Tool\n\n- [META_SCAN.BIZ](https://meta-scan.biz/en): checker home\n\n## Blog\n\n- [How to check robots.txt](https://meta-scan.biz/en/blog/robots-txt): syntax and common mistakes\n\n## Optional\n\n- [Terms](https://meta-scan.biz/en/terms)",
+          text: "# META_SCAN.BIZ\n\n> Free SEO/AEO/GEO checker. Check meta tags, robots.txt,\n> sitemaps, structured data, AI signals and Lighthouse scores from one URL.\n\n## Tool\n\n- [META_SCAN.BIZ](https://meta-scan.biz/en): checker home\n\n## Blog\n\n- [How to check robots.txt](https://meta-scan.biz/en/blog/robots-txt): syntax and common mistakes\n\n## Optional\n\n- [Terms of service](https://meta-scan.biz/en/terms)",
+        },
+      ],
+    },
+    {
+      heading: "Your part as a marketer or PM: choosing what goes in",
+      blocks: [
+        {
+          type: "p",
+          text: "Uploading the file is a developer's job, but **deciding what goes in** belongs to whoever knows the business best. The exercise itself is a chance to settle which pages on the site matter most.",
+        },
+        {
+          type: "list",
+          items: [
+            "**A one- or two-sentence summary**: explain your company or product to someone who's never heard of it. Keep the wording consistent with your homepage and about page.",
+            "**10 to 30 key pages**: product, pricing, FAQ, about, flagship guides: the pages customers actually look for. Listing everything defeats the purpose.",
+            "**A line per page**: say what's on each page so an AI can judge which one to read.",
+            "**What to leave out**: login, cart and internal search results don't belong.",
+          ],
         },
       ],
     },
@@ -57,55 +81,55 @@ export const post: BlogPost = {
           type: "table",
           head: ["Mistake", "Problem", "Fix"],
           rows: [
-            ["`/llms.txt` returns the home page HTML", "Looks like the file exists but it doesn't (soft 404)", "Make sure it responds with real `text/plain` content"],
-            ["Listing every page", "The summary stops being a summary", "Keep it to the 10–30 key pages"],
-            ["Links without descriptions", "The model can't tell which page to read", "Add a one-line `: description` to each"],
-            ["Stale content", "Points to pages that no longer exist", "Generate it at build time, like a sitemap"],
+            ["`/llms.txt` shows the homepage", "Looks like the file exists, but it doesn't", "Open it in a browser and check you see plain text only"],
+            ["Every page listed", "The summary loses its point", "Trim to 10–30 key pages"],
+            ["No link descriptions", "The AI can't tell which page to read", "Add a one-line `: description` to each"],
+            ["Stale content", "Points to pages that no longer exist", "Generate it automatically at deploy, like a sitemap"],
           ],
         },
         {
           type: "callout",
-          label: "Real example",
-          text: "META_SCAN itself used to return the home page with a 200 at `/llms.txt`. The file didn't exist and the router caught every path. Open the URL directly and check that the response content-type is `text/plain`.",
+          label: "META_SCAN's own slip",
+          text: "When META_SCAN first launched, visiting `/llms.txt` showed the home screen instead of a file. There was no file, and the site answered every address with the homepage. After you add one, always open it directly in the address bar.",
         },
       ],
     },
     {
-      heading: "How to add one in common setups",
+      heading: "How much to expect",
       blocks: [
         {
           type: "p",
-          text: "The simplest option is a static file. If your site keeps adding pages, though, a hand-maintained file goes stale quickly, so generating it at build time like a [sitemap](/en/blog/sitemap-xml) is better.",
+          text: "To be candid, evidence that llms.txt increases [AI search citations](/en/blog/ai-search-citation) is still thin. Google says you don't need any special AI text files or markup to appear in AI features such as AI Overviews.",
         },
         {
-          type: "table",
-          head: ["Setup", "How"],
-          rows: [
-            ["Static site or plain hosting", "Put `llms.txt` in your static folder (often `public/`) so it is served from the root."],
-            ["Next.js (App Router)", "Create a GET handler in `app/llms.txt/route.ts` that responds with `text/plain`, building the link list from your content."],
-            ["WordPress", "Use a plugin that generates llms.txt, or upload the file to the site root."],
+          type: "p",
+          text: "There are still reasons to make one. Some tools that read site documentation directly, such as developer tools and AI agents, make use of it, and it costs almost nothing. Above all, the process of picking your key pages helps your SEO and content strategy anyway.",
+        },
+        {
+          type: "p",
+          text: "Other things matter more for AI answer visibility: not blocking AI search crawlers in [robots.txt](/en/blog/robots-txt), keeping content in the page itself, paragraphs and FAQs that answer questions directly, and structured data. The overall priorities are in [SEO vs AEO vs GEO](/en/blog/seo-aeo-geo).",
+        },
+      ],
+    },
+    {
+      heading: "Requesting it from your developer",
+      blocks: [
+        {
+          type: "list",
+          items: [
+            "Please create `/llms.txt` at the site root, using the attached summary and key-page list as its content.",
+            "Please confirm it opens as a text file (content-type `text/plain`), not the homepage.",
+            "If we add pages often, please generate it automatically at deploy, like the sitemap.",
           ],
         },
         {
-          type: "p",
-          text: "Whatever you choose, open the URL after deploying, confirm the content-type header is `text/plain`, and check that the Markdown shows as-is.",
-        },
-      ],
-    },
-    {
-      heading: "What to expect from it",
-      blocks: [
-        {
-          type: "p",
-          text: "To be candid, there is little evidence yet that llms.txt improves [AI search](/en/blog/ai-search-citation) visibility. Google says no special AI text files or markup are needed to appear in AI features such as AI Overviews.",
+          type: "callout",
+          label: "Sample request",
+          text: "“We'd like to add an llms.txt so AI tools can understand our site quickly. The content is in the attached doc. Could you publish it as a plain text file at the root, and ideally have it regenerate on each deploy?”",
         },
         {
           type: "p",
-          text: "There are still reasons to make one. Developer tools and agents that read site documentation increasingly use the file, and it costs almost nothing. Writing it also forces you to decide what your site's key pages are, which helps SEO directly.",
-        },
-        {
-          type: "p",
-          text: "What matters more for AI search: not blocking AI crawlers in [robots.txt](/en/blog/robots-txt), having the main text in the HTML without JavaScript, answer-first paragraphs and FAQs, and structured data. META_SCAN's AI signals card checks these together.",
+          text: "META_SCAN's AI signals card checks the items with a more direct effect on AI answers: whether AI crawlers are blocked, structured data and FAQs. To also confirm your llms.txt opens correctly, copy the AI audit prompt (the Prompts page in the top menu) into your usual AI assistant; it checks llms.txt and your AI crawler settings in one pass.",
         },
       ],
     },
@@ -113,15 +137,15 @@ export const post: BlogPost = {
   faq: [
     {
       q: "Without llms.txt, will I be left out of AI search?",
-      a: "No. Most AI search products crawl ordinary web pages to build answers. llms.txt is an optional extra signal, and there is no evidence of a penalty for not having one.",
+      a: "No. Most AI search builds answers by reading ordinary web pages. llms.txt is a supporting signal that may help; there's no evidence of a penalty for not having one.",
     },
     {
       q: "How is it different from robots.txt?",
-      a: "robots.txt is a set of rules that allow or block crawlers. llms.txt is a document that summarizes your site for AI. llms.txt can't block anything.",
+      a: "robots.txt is a rules file telling crawlers what they may access; llms.txt is a document that summarizes your site for AI. llms.txt can't block anything.",
     },
     {
       q: "What is llms-full.txt?",
-      a: "A variant that inlines the full text of key documents into one file instead of linking to them. It is mostly used by documentation-heavy developer sites. For a typical service site, llms.txt alone is enough.",
+      a: "A variant that bundles the full text of key documents into one file instead of linking to them. It's mostly used by developer-tool sites with heavy documentation. For a typical company or product site, llms.txt alone is enough.",
     },
   ],
   related: ["robots-txt", "seo-aeo-geo", "ai-search-citation"],
