@@ -3,22 +3,24 @@ import type { BlogPost } from "../types";
 export const post: BlogPost = {
   slug: "canonical-tag",
   lang: "en",
-  title: "Canonical Tags: How to Handle Duplicate URLs",
+  title: "Canonical Tags: One Page, Many URLs, One Winner",
   description:
-    "When one page opens at several URLs, Google picks one. How to declare it with a canonical tag, common mistakes, and when to redirect instead.",
+    "When one page opens at several URLs, Google shows only one. How canonical tags pick it, mistakes that drop pages from search, and what to ask your developer.",
   publishedAt: "2026-11-12",
+  updatedAt: "2026-12-22",
   hub: "indexing",
   summary: [
-    "A canonical tag tells search engines \"the preferred URL for this page is this one\". It is one line in `<head>`: `<link rel=\"canonical\" href=\"full URL\">`.",
-    "More sites have duplicate URLs than you would think. http vs https, www vs non-www, a trailing slash, or a tracking parameter all make a different URL to Google. Canonical is the easiest way to say which one to index.",
+    "A canonical tag is a one-line note telling search engines \"the preferred address for this page is this one\". It sits in the head of the page's HTML (the page's source code).",
+    "To a person it's the same page, but to a search engine a slightly different URL is a different page: http vs https, with or without www, a trailing slash, or a tracking tag such as utm. Canonical is the easiest way to say which address should appear in results.",
+    "A wrong canonical can remove important pages from search entirely. Below: how to check it yourself and request text for your developer. To run the check with an AI assistant, use our [copy-ready AI prompts](/en/prompts).",
   ],
   sections: [
     {
-      heading: "Where duplicate URLs come from",
+      heading: "Why marketers and PMs should know this",
       blocks: [
         {
           type: "p",
-          text: "To a person these are the same page, but different URL strings are different pages to a search engine. On most sites, all of the following show the same content.",
+          text: "Run a campaign and one landing page spreads across many URLs: newsletter links with utm tags, ad links, product lists with sort or filter options. On most sites, all of the following show the same content.",
         },
         {
           type: "code",
@@ -26,27 +28,31 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "When Google finds a cluster like this, it picks one as canonical, shows it in results and hides the rest. The risks are that it picks a URL you didn't want, and that links and signals get split across several URLs.",
+          text: "When Google finds a group like this, it picks one as the representative, shows it in results and hides the rest. There are two risks. Google may pick an address you didn't want, such as one with an ad tracking tag. And signals such as links from other sites get split across several addresses instead of adding up.",
+        },
+        {
+          type: "p",
+          text: "AI answers inherit this. Google's AI Overviews choose sources from Google's search index (the store of pages Google has collected), so whichever address is the representative there carries through. Other AI search services also cite public web addresses, so a single, tidy preferred URL is what gets quoted.",
         },
       ],
     },
     {
-      heading: "How to use it",
+      heading: "What it looks like and how to use it",
       blocks: [
         { type: "code", text: '<link rel="canonical" href="https://example.com/shoes" />' },
         {
           type: "list",
           items: [
-            "**Use absolute URLs**: a relative `/shoes` works, but writing out `https://` and the domain removes any chance of misinterpretation.",
-            "**Point to yourself**: even pages with no duplicates benefit from a self-referencing canonical, so a version shared with parameters still resolves cleanly.",
-            "**One per page**: with two or more canonicals Google may ignore them all. Check for themes and plugins each adding their own.",
-            "**Inside `<head>`**: a canonical in `<body>` is ignored.",
+            "**Use full addresses**: a short '/shoes' works, but writing out 'https://' and the domain leaves no room for misreading.",
+            "**Point to itself**: even pages with no duplicates benefit from a canonical pointing to their own address, so tagged versions shared around still resolve cleanly.",
+            "**Only one per page**: with two or more, Google may ignore them all. Site builders and plugins sometimes each add their own, so check.",
+            "**In the head**: a canonical placed in the body of the page is ignored.",
           ],
         },
         {
           type: "callout",
           label: "Key point",
-          text: "Canonical is a hint, not a command. Google weighs canonical tags, redirects, internal links and sitemaps together. Make all of those point to the same URL.",
+          text: "Canonical is a hint, not a command. Google weighs canonical tags, redirects (automatic forwarding to another address), internal links and the sitemap (the file listing your site's pages) together. Make all of those point to the same address.",
         },
       ],
     },
@@ -54,64 +60,90 @@ export const post: BlogPost = {
       heading: "Redirect or canonical?",
       blocks: [
         {
+          type: "p",
+          text: "A redirect automatically sends people and crawlers from an old address to a new one; a \"301\" redirect means the move is permanent. It looks similar to canonical, but it fits different situations.",
+        },
+        {
           type: "table",
-          head: ["Method", "Strength", "When to use it"],
+          head: ["Method", "Signal strength", "When to use it"],
           rows: [
-            ["301 redirect", "Strong", "The old URL is no longer needed (http→https, www unification, moved pages)"],
-            ["rel=canonical", "Medium", "Both URLs must stay available to users (sort/filter parameters, print versions)"],
-            ["Only canonical URLs in the sitemap", "Weak", "As a supporting signal alongside the others"],
+            ["301 redirect", "Strong", "The old address is no longer needed (http→https, www unification, moved pages)"],
+            ["rel=canonical", "Medium", "Both addresses must stay usable (sort/filter options, print versions, tracking tags)"],
+            ["Only preferred URLs in the sitemap", "Weak", "A supporting signal alongside the others"],
           ],
         },
         {
           type: "p",
-          text: "For http/https or www variants, users have no reason to stay on the old URL, so a redirect is the right answer: people and crawlers converge on one address. For a product list that differs only by sort order, users need the URL, so you can't redirect; declare the canonical instead.",
+          text: "For http/https or www variants, nobody needs to stay on the old address, so a redirect is the right answer. For a product list sorted by price, people need that address, so you can't remove it; declare the canonical instead.",
         },
       ],
     },
     {
-      heading: "Common mistakes",
+      heading: "Mistakes that make pages vanish from search",
       blocks: [
         { type: "h3", text: "Every page points to the home page" },
         {
           type: "p",
-          text: "Put a single canonical in a shared layout and every page declares the same URL as canonical. Google then treats every other page as a duplicate of home and doesn't index them. Canonicals must be computed per page.",
+          text: "Put a single canonical in the site's shared layout and every page declares the same address as preferred. Google may then treat all other pages as duplicates of home and drop them from results. If none of your blog posts or product pages show up in search, this is the first thing to suspect.",
         },
-        { type: "h3", text: "A development domain slips in" },
+        { type: "h3", text: "A staging address slips in" },
         {
           type: "p",
-          text: "If the site URL comes from an environment variable, production can end up with a staging domain or `localhost` in the canonical. Right after deploying, search the page source for `canonical` and confirm it is the production domain.",
+          text: "If the site address comes from a configuration setting, the live site's canonical can end up pointing at a test server. Check right after a launch or redesign.",
         },
         { type: "h3", text: "Canonical combined with noindex" },
         {
           type: "p",
-          text: "\"Another URL is preferred\" (canonical) and \"don't index this page\" ([noindex](/en/blog/noindex-check)) say different things. Together they send mixed signals. Use canonical to consolidate duplicates and noindex to remove a page; pick one.",
+          text: "\"Another address is preferred\" (canonical) and \"keep this page out of search\" ([noindex](/en/blog/noindex-check)) say different things. Together they send mixed signals. Use canonical to merge duplicates and noindex to remove a page; pick one.",
         },
         { type: "h3", text: "Translations pointing to one language" },
         {
           type: "p",
-          text: "If the English page's canonical points to the Korean page, the English page drops out of the index. Each language version should be canonical to itself, with hreflang describing the relationship. See [hreflang setup](/en/blog/hreflang).",
+          text: "If the English page's canonical points to the Korean page, the English page drops out of search. Each language version should be canonical to itself, with hreflang (markup linking language versions) describing how they relate. See [hreflang setup](/en/blog/hreflang).",
         },
       ],
     },
     {
-      heading: "See which URL Google chose",
+      heading: "How to check it yourself",
       blocks: [
         {
-          type: "p",
-          text: "Search Console's URL Inspection shows \"User-declared canonical\" and \"Google-selected canonical\" side by side. If they differ, Google didn't accept your canonical.",
-        },
-        {
           type: "list",
+          ordered: true,
           items: [
-            "Do internal links point to a different URL than the canonical (for example, with a trailing slash)?",
-            "Does the [sitemap](/en/blog/sitemap-xml) list non-canonical URLs?",
-            "Is the canonical target a 404, a redirect, or noindex?",
-            "Are the two pages actually near-identical? Google may ignore a canonical between very different pages.",
+            "**View the page source**: right-click the page, choose \"View page source\", press Ctrl+F (Cmd+F on Mac) and search for canonical. The address should be the live address of the page you're looking at.",
+            "**Compare several pages**: check the home page, a blog post and a product page, and make sure they don't all point to the same address.",
+            "**Search Console URL Inspection**: in Google Search Console (Google's free site management tool), compare \"User-declared canonical\" with \"Google-selected canonical\". If they differ, Google didn't accept yours.",
+            "**Run a checker**: META_SCAN's Indexing card checks whether a page has a canonical. For an AI-assisted review, use the \"Indexing and crawl paths\" prompt from our copy-ready AI prompts page ([Prompts](/en/prompts)).",
           ],
         },
         {
           type: "p",
-          text: "META_SCAN's Indexing card checks whether a page has a canonical set. Which URL Google actually selected is only visible in Search Console, so check both.",
+          text: "If Google ignored your canonical, check in order: do internal links point to a different address (for example, with a trailing slash)? Does the [sitemap](/en/blog/sitemap-xml) list non-preferred addresses? Is the canonical target a missing page (404), a redirect, or noindex?",
+        },
+      ],
+    },
+    {
+      heading: "What to ask your developer",
+      blocks: [
+        {
+          type: "list",
+          items: [
+            "Does every page have exactly one self-referencing canonical, written as a full address?",
+            "Is it computed per page rather than hard-coded once in the shared layout?",
+            "Is the live site free of staging addresses in canonicals?",
+            "Do http→https and www variants 301-redirect to one address?",
+            "Do URLs with utm or other tracking tags point their canonical to the clean address?",
+            "Is each language version canonical to itself?",
+          ],
+        },
+        {
+          type: "callout",
+          label: "Request text you can send",
+          text: "Some pages appear in search with tracking parameters in the URL, so I'd like to tidy up our preferred URLs. Please add a self-referencing canonical with the full https address to every page, and make URLs with utm or other parameters point their canonical to the clean address. Please also confirm that http and www addresses 301-redirect to the preferred one. Once it's live, could you send me the canonical values for the home page, a blog post and a product page?",
+        },
+        {
+          type: "p",
+          text: "If a page doesn't appear in search at all, canonical may be only one of several causes. Work through [why your site isn't on Google](/en/blog/site-not-on-google) step by step.",
         },
       ],
     },
@@ -119,15 +151,15 @@ export const post: BlogPost = {
   faq: [
     {
       q: "Is there a penalty for not having a canonical?",
-      a: "No direct penalty; Google chooses one itself. But it may choose a URL you didn't want, or split signals, so a self-referencing canonical is recommended.",
+      a: "No direct penalty; Google picks one itself. But it may pick an address you didn't want, or split signals, so a self-referencing canonical is recommended.",
     },
     {
       q: "Can a canonical point to another domain?",
-      a: "Yes. When the same article is syndicated to other sites, pointing the canonical at the original is common. Confirm the publisher actually includes it.",
+      a: "Yes. When the same article is republished on other sites or platforms, pointing the canonical at the original is common. Confirm the publisher actually includes it.",
     },
     {
-      q: "Should paginated lists all point to page 1?",
-      a: "No. Pages 2 and 3 have different content, so each is canonical to itself. Pointing them all to page 1 makes the items deeper in the list harder to discover.",
+      q: "Should pages 2 and 3 of a list point to page 1?",
+      a: "No. They have different content, so each is canonical to itself. Pointing them all to page 1 makes posts or products deeper in the list harder to discover.",
     },
   ],
   related: ["site-not-on-google", "noindex-check", "sitemap-xml"],

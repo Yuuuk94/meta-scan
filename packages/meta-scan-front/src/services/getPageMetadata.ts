@@ -10,7 +10,8 @@ export type SeoPageKey =
   | "seoPrivacy"
   | "seoTerms"
   | "seoAbout"
-  | "seoBlog";
+  | "seoBlog"
+  | "seoPrompts";
 
 // issue #76 — tool screens with no standalone content stay out of the index.
 const noindexKeys: SeoPageKey[] = ["seoRequestScan", "seoScan"];

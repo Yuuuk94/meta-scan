@@ -95,7 +95,7 @@ export const HeroSection = ({ t }: DefaultPageProps) => {
             onKeyDown={(e) => {
               if (e.key === "Enter") handleAnalyze();
             }}
-            className="h-14 flex-1 border-2 border-foreground bg-card px-5 text-base"
+            className="h-16 border-2 sm:h-14 sm:flex-1 border-foreground bg-card px-5 text-base"
           />
           <Button
             onClick={handleAnalyze}

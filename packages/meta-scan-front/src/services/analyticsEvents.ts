@@ -9,7 +9,9 @@
 export type AnalyticsEventName =
   | "scan_requested"
   | "scan_completed"
-  | "robots_blocked";
+  | "robots_blocked"
+  | "prompt_copied"
+  | "prompt_scan_cta";
 
 declare global {
   interface Window {

@@ -1,34 +1,27 @@
 "use client";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Languages, Moon, Sun } from "lucide-react";
 import { Button } from "@/ui/atoms/Button";
-import { allowLanguages, allowTheme, langKey, themeKey } from "@/constans";
-import { setDocumentCookies } from "@/utils/cookies";
+import {
+  applyTheme,
+  nextTheme,
+  otherLanguage,
+  switchLanguage,
+} from "@/utils/settings";
 
 // issue #94 — the theme is not a server prop anymore (static pages): the icon
 // swaps via the `dark:` variant and the toggle reads the live <html data-theme>.
 export const ToggleSetting = ({ lang, t }: DefaultPageProps) => {
-  const router = useRouter();
   const pathname = usePathname();
 
   const setTheme = () => {
     if (pathname.includes("/request")) return;
-    const current = document.documentElement.getAttribute("data-theme");
-    const next = allowTheme.filter((a) => a != current)[0];
-    document.documentElement.setAttribute("data-theme", next);
-    setDocumentCookies(themeKey, next);
+    applyTheme(nextTheme());
   };
 
   const setLang = () => {
     if (pathname.includes("/request")) return;
-    const next = allowLanguages.filter((a) => a != lang)[0];
-    setDocumentCookies(langKey, next);
-    const segments = pathname.split("/");
-    segments[1] = next;
-    // window.location (not useSearchParams) — that hook would force a
-    // Suspense/CSR bailout in the statically rendered header (issue #94).
-    router.push(segments.join("/") + window.location.search);
-    router.refresh();
+    switchLanguage(pathname, otherLanguage(lang));
   };
 
   if (pathname.includes("/request")) return;

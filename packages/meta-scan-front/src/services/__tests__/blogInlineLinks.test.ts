@@ -25,15 +25,17 @@ describe.each([["ko"], ["en"]] as const)("blog in-body links (%s)", (lang) => {
   const posts = getPosts(lang);
 
   it.each(posts.map((p) => [p.slug]))("%s links to 2+ other posts in its body", (slug) => {
-    const targets = new Set(bodyLinks(lang, slug));
+    const targets = new Set(bodyLinks(lang, slug).filter((h) => h.startsWith(`/${lang}/blog/`)));
     targets.delete(`/${lang}/blog/${slug}`);
     expect(targets.size).toBeGreaterThanOrEqual(2);
   });
 
   it.each(posts.map((p) => [p.slug]))(
-    "%s only links to existing same-locale posts, never itself",
+    "%s only links to existing same-locale posts (or the prompts page), never itself",
     (slug) => {
       for (const href of bodyLinks(lang, slug)) {
+        // issue #109 — the copy-ready AI prompts page is the one allowed non-post target.
+        if (href === `/${lang}/prompts`) continue;
         const m = href.match(new RegExp(`^/${lang}/blog/([a-z0-9-]+)$`));
         expect(m).not.toBeNull();
         expect(m![1]).not.toBe(slug);
