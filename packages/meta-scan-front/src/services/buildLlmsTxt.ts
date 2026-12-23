@@ -18,6 +18,8 @@ export function buildLlmsTxt({ siteUrl, posts }: Input): string {
     `- [META_SCAN.BIZ (English)](${siteUrl}/en): SEO/AEO/GEO checker`,
     `- [About (Korean)](${siteUrl}/ko/about): who builds it and why`,
     `- [About (English)](${siteUrl}/en/about): who builds it and why`,
+    `- [AI Prompts (Korean)](${siteUrl}/ko/prompts): 페이지 SEO 점검용 AI 프롬프트 모음`,
+    `- [AI Prompts (English)](${siteUrl}/en/prompts): copy-ready AI prompts for SEO checks`,
     "",
     "## Blog",
     "",
