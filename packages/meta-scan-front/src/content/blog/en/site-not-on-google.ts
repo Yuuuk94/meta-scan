@@ -5,156 +5,186 @@ export const post: BlogPost = {
   lang: "en",
   title: "Site Not Showing Up on Google? 7 Things to Check",
   description:
-    "New site missing from Google? Check robots.txt, noindex, your sitemap, canonical tags and Search Console indexing status, in that order.",
+    "If your brand isn't on Google, the cause is usually a settings mistake. How marketers and PMs can check it themselves, plus a checklist for your developer.",
   publishedAt: "2026-11-12",
+  updatedAt: "2026-12-22",
   hub: "indexing",
   isHub: true,
   summary: [
-    "A page is missing from Google for one of two reasons: Google **couldn't fetch it** (crawling blocked, server errors) or Google fetched it and **decided not to index it** (noindex, duplicates, quality).",
-    "Working through the seven checks below finds the cause in most cases. The first four are configuration mistakes you can fix in minutes; the last three take time and content.",
+    "There are two broad reasons a site doesn't show up. Either Google **couldn't fetch the pages** (access blocked, server errors), or it fetched them and **decided not to list them** (a \"keep out of search\" tag, duplicates, thin content).",
+    "Work through the seven checks below in order and you'll find most causes. The early ones are settings mistakes a developer can fix in minutes; the later ones need content and time.",
+    "A site that isn't on Google will struggle to appear in AI answers from ChatGPT, Perplexity or Google AI Overviews too, so this check is also where AI visibility work begins.",
   ],
   sections: [
     {
-      heading: "First, confirm it really isn't indexed",
+      heading: "1. Confirm it really isn't there",
       blocks: [
         {
           type: "p",
-          text: "Search Google for `site:yourdomain.com` to get a rough view of indexed pages. Zero results means nothing is indexed. A handful of results means you are probably indexed but ranking poorly. Those two problems have completely different fixes.",
+          text: "One term first. Google visits pages and fetches their content (**crawling**), then stores the ones worth showing in a huge catalog (the **index**). Search results come from the index. \"We're not on Google\" almost always means \"we're not in the index\".",
         },
         {
           type: "p",
-          text: "`site:` counts are approximate, so use Google Search Console for a real answer. Its **URL Inspection** tool tells you \"URL is on Google\" or \"URL is not on Google\" along with the reason. If you haven't verified your site in Search Console yet, do that first.",
+          text: "Type `site:yourdomain.com` into Google to see roughly which pages are indexed. Zero results means nothing is indexed. A handful of results points to a different problem: you're indexed but ranking low. The fixes for those two situations are completely different.",
+        },
+        {
+          type: "p",
+          text: "For a precise answer, use Google Search Console, Google's free dashboard for site owners. Paste a URL into **URL Inspection** and it tells you whether the URL is on Google and, if not, why. If your site isn't set up in Search Console yet, ask your developer or site admin to do that first.",
         },
         {
           type: "callout",
-          label: "Key point",
-          text: "Even a healthy new site can take days to weeks to be indexed. If you are still at zero after a month, one of the items below is likely the cause.",
+          label: "When to just wait",
+          text: "A brand-new site can take days to weeks to get indexed even when nothing is wrong. If it's still at zero after a month, one of the items below is probably the cause.",
         },
       ],
     },
     {
-      heading: "Is robots.txt blocking crawlers?",
+      heading: "2. Is the front door locked? (robots.txt)",
       blocks: [
         {
           type: "p",
-          text: "Open `https://yourdomain.com/robots.txt` in a browser. If it looks like this, every search engine is blocked. It is remarkably common to ship a development setting like this to production.",
+          text: "robots.txt is a short rules file at the root of your site that tells crawlers where they may and may not go. Open `https://yourdomain.com/robots.txt` in a browser. If you see the two lines below, every search engine is blocked. It's common for a setting added during development to survive into the public launch.",
         },
         { type: "code", text: "User-agent: *\nDisallow: /" },
         {
           type: "p",
-          text: "Having no robots.txt at all is fine; Google treats a 404 as \"no restrictions\". But if the robots.txt URL returns a server error (5xx), Google may pause crawling the whole site. For syntax and common mistakes see [how to check robots.txt](/en/blog/robots-txt).",
+          text: "Having no robots.txt at all is fine; Google treats that as no restrictions. Syntax and common mistakes are covered in [how to check robots.txt](/en/blog/robots-txt).",
         },
       ],
     },
     {
-      heading: "Did a noindex slip in?",
+      heading: "3. Is there a \"keep out of search\" tag by mistake? (noindex)",
       blocks: [
         {
           type: "p",
-          text: "View the page source (Ctrl+U) and search for `noindex`. If `<meta name=\"robots\" content=\"noindex\">` is present, Google may crawl the page but won't put it in results. WordPress's \"Discourage search engines from indexing this site\" option, staging settings and some SEO plugins are the usual culprits.",
+          text: "noindex is an instruction on a page that says \"don't put this page in search results\". Google can read the page and still leave it out. Common causes: WordPress's \"Discourage search engines from indexing this site\" option, staging settings that went live, and some SEO plugin defaults.",
         },
         {
           type: "p",
-          text: "It can also arrive as an HTTP response header, `X-Robots-Tag: noindex`, which page source won't show. Check the document request's response headers in the browser's Network tab. More in [checking for an accidental noindex](/en/blog/noindex-check).",
+          text: "To check yourself, right-click the page, choose \"View page source\" and search for `noindex`. It can also be sent invisibly in the server response (`X-Robots-Tag`), so if you still suspect it, ask a developer to check. More in [how to check for noindex](/en/blog/noindex-check).",
         },
         {
           type: "callout",
-          label: "Watch out",
-          text: "Google can't read a page that robots.txt blocks, so it can't see the noindex either. To remove a page from results, use noindex and leave it crawlable.",
+          label: "Common confusion",
+          text: "Google can't read a page that robots.txt blocks, so it never sees a noindex on that page either. To remove a page from search, use noindex, not robots.txt.",
         },
       ],
     },
     {
-      heading: "Do you have a sitemap, and did you submit it?",
+      heading: "4. Is there a page list (sitemap), and was it submitted?",
       blocks: [
         {
           type: "p",
-          text: "A sitemap (`sitemap.xml`) lists the pages you want indexed. Google can find pages through links without one, but a new site with few external links gets discovered slowly.",
+          text: "A [sitemap](/en/blog/sitemap-xml) (`sitemap.xml`) is a list you hand to search engines saying \"here are our pages\". Google can find pages by following links without one, but a new site with few links from elsewhere gets discovered slowly.",
         },
         {
           type: "list",
           ordered: true,
           items: [
-            "Add `Sitemap: https://yourdomain.com/sitemap.xml` to the bottom of robots.txt.",
-            "Submit the sitemap URL in Search Console under Indexing > Sitemaps.",
-            "Submit it in Bing Webmaster Tools as well; Bing's index also feeds some AI search products.",
+            "Open `https://yourdomain.com/sitemap.xml` and check that a list appears.",
+            "Check that the address is submitted under Search Console > Indexing > Sitemaps.",
+            "If Bing matters to you, submit the same address in Bing Webmaster Tools.",
           ],
         },
       ],
     },
     {
-      heading: "Does the canonical point somewhere else?",
+      heading: "5. Does the \"main address\" tag point somewhere odd? (canonical)",
       blocks: [
         {
           type: "p",
-          text: "`<link rel=\"canonical\" href=\"...\">` declares the preferred URL for a page. If every page's canonical points at the home page, or at a development address (`localhost`, a staging domain), Google won't index the page itself. See [canonical tags](/en/blog/canonical-tag) for details.",
+          text: "canonical is a tag that says \"the main address for this page is here\". It tells search engines which URL to use when the same content opens at several addresses. If every page names the homepage as its main address, or points at a staging server, Google won't index the page you actually care about.",
         },
         {
           type: "table",
-          head: ["Situation", "Symptom", "Fix"],
+          head: ["Situation", "Symptom", "Fix to request"],
           rows: [
-            ["Every canonical points to home", "Only home is indexed; others are duplicates", "Make each page canonical to itself"],
-            ["Canonical uses a dev domain", "Nothing indexed; 'alternate page with proper canonical'", "Check production environment variables"],
-            ["Mixed http/https or www", "One page split across several URLs", "Redirect to one version and align canonicals"],
+            ["Every page's canonical is the homepage", "Only the homepage is indexed; the rest are marked duplicates", "Point each page to its own URL"],
+            ["Canonical points to a staging domain", "Zero indexed; Search Console says another page is canonical", "Check deployment settings"],
+            ["Mixed http/https or www/non-www", "One page split across several URLs", "Redirect to one URL and align canonicals"],
           ],
+        },
+        {
+          type: "p",
+          text: "Details in [the canonical tag](/en/blog/canonical-tag).",
         },
       ],
     },
     {
-      heading: "Read the indexing status in Search Console",
+      heading: "6. Read the reasons Search Console gives",
       blocks: [
         {
           type: "p",
-          text: "Search Console's Indexing > Pages report groups unindexed URLs by reason. With configuration fixed, most remaining pages fall into one of these two buckets.",
+          text: "Search Console > Indexing > Pages groups non-indexed URLs by reason. If none of the settings above are the problem, you'll usually see one of these two.",
         },
         {
           type: "table",
           head: ["Status", "Meaning", "What to do"],
           rows: [
-            ["Discovered – currently not indexed", "Google knows the URL but hasn't crawled it yet", "Add internal and external links, then wait"],
-            ["Crawled – currently not indexed", "Google read it but judged it not worth indexing", "Strengthen the content; consolidate thin or duplicate pages"],
+            ["Discovered – currently not indexed", "Google knows the URL but hasn't visited yet", "Add links to it from inside and outside the site, then wait"],
+            ["Crawled – currently not indexed", "Google read it and judged it not worth indexing", "Strengthen the content; consolidate duplicate or thin pages"],
           ],
         },
         {
           type: "p",
-          text: "After fixing something, click **Request indexing** in URL Inspection to speed up the recrawl. It doesn't guarantee indexing, but it helps Google see your changes sooner.",
+          text: "After a fix, **Request indexing** in URL Inspection can speed up a revisit. It doesn't guarantee indexing, but it helps the change get picked up sooner.",
         },
       ],
     },
     {
-      heading: "Content and links: the two that take time",
+      heading: "7. Content and links: the two that take time",
       blocks: [
         {
           type: "p",
-          text: "If everything is configured correctly and pages still aren't indexed, Google simply doesn't see enough reason to index them. Sites that are only a tool screen with almost no text, or pages that barely differ from each other, are the classic cases.",
+          text: "If every setting is correct and pages still aren't indexed, Google doesn't see enough reason to list them. Pages with little to read, or pages nearly identical to others, are the usual examples. This is where marketers and PMs can contribute the most.",
         },
         {
           type: "list",
           items: [
-            "Give each page an explanation you can only get there, with its own title and description.",
-            "Keep pages that shouldn't be search results (internal search, empty lists, login screens) out with noindex to protect overall quality signals.",
-            "Leave links where people actually click: a GitHub README, a community post, your personal blog. External links are the fastest way for Google to discover a new site.",
+            "Give each page content that's only found there, and write a distinct [title and description](/en/blog/title-description) for each.",
+            "Ask for pages that don't need to be in search (internal search results, empty lists, login screens) to be set to noindex.",
+            "Get links from places people actually click: press releases, partner pages, community posts. External links are a fast way for Google to discover a new site.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "The request to send your developer",
+      blocks: [
+        {
+          type: "list",
+          items: [
+            "Please confirm robots.txt doesn't block Googlebot.",
+            "Please confirm public pages have no noindex in the HTML or the response headers.",
+            "Please confirm sitemap.xml exists and is submitted in Search Console.",
+            "Please confirm each page's canonical points to its own public URL.",
+            "Please share the top \"not indexed\" reasons from the Search Console pages report.",
           ],
         },
         {
+          type: "callout",
+          label: "Sample request",
+          text: "“Our site isn't showing up on Google and we're trying to find out why. Could you check the five items above, fix anything that's wrong, and then request indexing in Search Console?”",
+        },
+        {
           type: "p",
-          text: "META_SCAN's Indexing card checks robots.txt, the sitemap, canonical and noindex in one pass. Search Console status and content quality are things you still need to review yourself.",
+          text: "META_SCAN checks robots.txt, the sitemap, canonical and noindex for a URL in one pass. To run the audit with your own AI assistant, copy the indexing audit prompt ([Prompts](/en/prompts)). Once you're on Google, the next step is covered in [SEO vs AEO vs GEO](/en/blog/seo-aeo-geo).",
         },
       ],
     },
   ],
   faq: [
     {
-      q: "How long until a new site shows up on Google?",
-      a: "There is no fixed timeline. Days to a few weeks is typical, longer for a new domain with no links. Submitting a sitemap and requesting indexing in Search Console can speed up discovery.",
+      q: "How long after launch until we show up on Google?",
+      a: "There's no fixed timeline. It's usually days to weeks, and longer for a new domain with no external links. Submitting a sitemap in Search Console and requesting indexing via URL Inspection can speed up discovery.",
     },
     {
-      q: "No site: results — does that mean my site is penalized?",
-      a: "Not necessarily; it may just not be crawled yet. Use URL Inspection for the exact status. Manual actions, if any, are listed under Security & Manual Actions in Search Console.",
+      q: "No site: results. Does that mean we're penalized?",
+      a: "Not necessarily; it's more likely Google hasn't visited yet. Use URL Inspection for the exact status. Manual actions, if any, are listed under Security & Manual Actions in Search Console.",
     },
     {
-      q: "I show up on Google but not on Bing.",
-      a: "Bing needs its own registration. Add your site in Bing Webmaster Tools (you can import from Search Console) and submit your sitemap there.",
+      q: "We show up on Google but not on Bing.",
+      a: "Bing needs its own registration. Add the site in Bing Webmaster Tools (you can import from Search Console) and submit your sitemap. Some AI tools, ChatGPT search among them, also use external search results, so Bing is worth setting up.",
     },
   ],
   related: ["robots-txt", "noindex-check", "sitemap-xml", "canonical-tag"],
