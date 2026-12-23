@@ -129,7 +129,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "Then send your developer the requests below. To run a first pass with your own AI assistant, copy the AI discoverability audit prompt (the Prompts page in the top menu).",
+          text: "Then send your developer the requests below. To run a first pass with your own AI assistant, copy the AI discoverability audit prompt ([Prompts](/en/prompts)).",
         },
         {
           type: "list",

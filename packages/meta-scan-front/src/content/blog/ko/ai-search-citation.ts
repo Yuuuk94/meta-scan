@@ -129,7 +129,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "개발자에게는 아래 내용을 요청하면 됩니다. 평소 쓰는 AI로 먼저 점검해 보고 싶다면 AI 발견 가능성 점검 프롬프트(상단 메뉴의 Prompts 페이지)를 복사해 쓰세요.",
+          text: "개발자에게는 아래 내용을 요청하면 됩니다. 평소 쓰는 AI로 먼저 점검해 보고 싶다면 AI 발견 가능성 점검 프롬프트([Prompts](/ko/prompts))를 복사해 쓰세요.",
         },
         {
           type: "list",

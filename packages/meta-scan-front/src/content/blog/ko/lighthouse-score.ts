@@ -136,7 +136,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN 결과 화면 아래의 'Lighthouse 개선 제안'에는 구글 Lighthouse가 직접 낸 개별 개선 항목이 정리돼 있어, 그대로 개발자에게 전달하기 좋습니다. 결과를 AI 도우미에게 붙여 넣어 우선순위를 정리하고 싶다면 AI 프롬프트 모음(상단 메뉴의 Prompts, `/ko/prompts`)의 프롬프트를 활용해 보세요. 검색 결과에 보이는 제목·설명도 함께 다듬으려면 [title·description 작성법](/ko/blog/title-description)을 참고하세요.",
+          text: "META_SCAN 결과 화면 아래의 'Lighthouse 개선 제안'에는 구글 Lighthouse가 직접 낸 개별 개선 항목이 정리돼 있어, 그대로 개발자에게 전달하기 좋습니다. 결과를 AI 도우미에게 붙여 넣어 우선순위를 정리하고 싶다면 AI 프롬프트 모음([Prompts](/ko/prompts))의 프롬프트를 활용해 보세요. 검색 결과에 보이는 제목·설명도 함께 다듬으려면 [title·description 작성법](/ko/blog/title-description)을 참고하세요.",
         },
       ],
     },

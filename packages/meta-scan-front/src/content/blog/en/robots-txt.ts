@@ -129,7 +129,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "If you'd like to tailor the wording, the copy-ready AI prompts page (Prompts in the top menu, `/en/prompts`) has audit prompts you can paste straight into an AI assistant. If a page doesn't show up in search at all, work through [why your site isn't on Google](/en/blog/site-not-on-google) step by step.",
+          text: "If you'd like to tailor the wording, the copy-ready AI prompts page ([Prompts](/en/prompts)) has audit prompts you can paste straight into an AI assistant. If a page doesn't show up in search at all, work through [why your site isn't on Google](/en/blog/site-not-on-google) step by step.",
         },
       ],
     },

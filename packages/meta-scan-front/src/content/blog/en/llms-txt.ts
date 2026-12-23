@@ -129,7 +129,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN's AI signals card checks the items with a more direct effect on AI answers: whether AI crawlers are blocked, structured data and FAQs. To also confirm your llms.txt opens correctly, copy the AI audit prompt (the Prompts page in the top menu) into your usual AI assistant; it checks llms.txt and your AI crawler settings in one pass.",
+          text: "META_SCAN's AI signals card checks the items with a more direct effect on AI answers: whether AI crawlers are blocked, structured data and FAQs. To also confirm your llms.txt opens correctly, copy the AI audit prompt ([Prompts](/en/prompts)) into your usual AI assistant; it checks llms.txt and your AI crawler settings in one pass.",
         },
       ],
     },

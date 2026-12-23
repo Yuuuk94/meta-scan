@@ -141,7 +141,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "Afterwards, open `/robots.txt` in a browser yourself, and check META_SCAN's AI signals card to see whether the main AI search crawlers are blocked. To audit with your own AI assistant, copy the AI crawler audit prompt (the Prompts page in the top menu). Crawler names change as company policies evolve, so confirm the latest names in the official docs below before configuring.",
+          text: "Afterwards, open `/robots.txt` in a browser yourself, and check META_SCAN's AI signals card to see whether the main AI search crawlers are blocked. To audit with your own AI assistant, copy the AI crawler audit prompt ([Prompts](/en/prompts)). Crawler names change as company policies evolve, so confirm the latest names in the official docs below before configuring.",
         },
       ],
     },

@@ -168,7 +168,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN에 주소를 넣으면 이 중 robots.txt, 사이트맵, canonical, noindex를 한 번에 확인할 수 있습니다. 평소 쓰는 AI로 점검하고 싶다면 색인 점검용 AI 프롬프트(상단 메뉴의 Prompts 페이지)를 복사해 쓰세요. 구글 노출이 해결된 다음 단계는 [SEO·AEO·GEO 차이](/ko/blog/seo-aeo-geo) 글에서 이어집니다.",
+          text: "META_SCAN에 주소를 넣으면 이 중 robots.txt, 사이트맵, canonical, noindex를 한 번에 확인할 수 있습니다. 평소 쓰는 AI로 점검하고 싶다면 색인 점검용 AI 프롬프트([Prompts](/ko/prompts))를 복사해 쓰세요. 구글 노출이 해결된 다음 단계는 [SEO·AEO·GEO 차이](/ko/blog/seo-aeo-geo) 글에서 이어집니다.",
         },
       ],
     },

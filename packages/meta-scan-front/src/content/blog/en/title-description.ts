@@ -130,7 +130,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "If you'd rather have an AI assistant do the review, copy the \"Basic SEO tags\" prompt from our copy-ready AI prompts page (Prompts in the top menu) and paste it into ChatGPT or Claude. It checks the title and description along with the preferred URL and heading structure in one go.",
+          text: "If you'd rather have an AI assistant do the review, copy the \"Basic SEO tags\" prompt from our copy-ready AI prompts page ([Prompts](/en/prompts)) and paste it into ChatGPT or Claude. It checks the title and description along with the preferred URL and heading structure in one go.",
         },
       ],
     },

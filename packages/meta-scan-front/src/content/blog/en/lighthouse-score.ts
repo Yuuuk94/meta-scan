@@ -136,7 +136,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "The 'Lighthouse suggestions' section at the bottom of META_SCAN's results lists the individual improvements Lighthouse itself reported, ready to forward to a developer. To have an AI assistant turn those results into a prioritized plan, try the copy-ready AI prompts (Prompts in the top menu, `/en/prompts`). To polish what appears in search results as well, see [how to write title and description tags](/en/blog/title-description).",
+          text: "The 'Lighthouse suggestions' section at the bottom of META_SCAN's results lists the individual improvements Lighthouse itself reported, ready to forward to a developer. To have an AI assistant turn those results into a prioritized plan, try the copy-ready AI prompts ([Prompts](/en/prompts)). To polish what appears in search results as well, see [how to write title and description tags](/en/blog/title-description).",
         },
       ],
     },

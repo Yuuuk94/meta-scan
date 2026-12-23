@@ -119,7 +119,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "The Rich Results Test only needs a URL, so anyone can use it. META_SCAN's AI Signals card also shows whether a page has JSON-LD and which types it contains. For a deeper review with an AI assistant, copy the \"Structured data (JSON-LD)\" prompt from our copy-ready AI prompts page (Prompts in the top menu).",
+          text: "The Rich Results Test only needs a URL, so anyone can use it. META_SCAN's AI Signals card also shows whether a page has JSON-LD and which types it contains. For a deeper review with an AI assistant, copy the \"Structured data (JSON-LD)\" prompt from our copy-ready AI prompts page ([Prompts](/en/prompts)).",
         },
       ],
     },

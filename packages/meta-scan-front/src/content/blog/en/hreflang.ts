@@ -137,7 +137,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "To hand this audit to an AI assistant or polish the request, use the copy-ready AI prompts (Prompts in the top menu, `/en/prompts`). For writing titles and descriptions per language, see [how to write title and description tags](/en/blog/title-description).",
+          text: "To hand this audit to an AI assistant or polish the request, use the copy-ready AI prompts ([Prompts](/en/prompts)). For writing titles and descriptions per language, see [how to write title and description tags](/en/blog/title-description).",
         },
       ],
     },

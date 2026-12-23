@@ -120,7 +120,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "If you'd rather have an AI assistant do this review, the copy-ready AI prompts page (Prompts in the top menu, `/en/prompts`) has a sitemap audit prompt. If pages still don't appear after you've submitted the sitemap, go through [why your site isn't on Google](/en/blog/site-not-on-google) step by step.",
+          text: "If you'd rather have an AI assistant do this review, the copy-ready AI prompts page ([Prompts](/en/prompts)) has a sitemap audit prompt. If pages still don't appear after you've submitted the sitemap, go through [why your site isn't on Google](/en/blog/site-not-on-google) step by step.",
         },
       ],
     },

@@ -121,7 +121,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "이 확인 작업을 AI 도우미에게 맡기고 싶다면 AI 프롬프트 모음(상단 메뉴의 Prompts, `/ko/prompts`)에서 사이트맵 점검용 프롬프트를 복사해 쓸 수 있습니다. 사이트맵을 제출했는데도 페이지가 검색에 나오지 않는다면 [구글에 안 나올 때 확인할 7가지](/ko/blog/site-not-on-google)를 순서대로 확인하세요.",
+          text: "이 확인 작업을 AI 도우미에게 맡기고 싶다면 AI 프롬프트 모음([Prompts](/ko/prompts))에서 사이트맵 점검용 프롬프트를 복사해 쓸 수 있습니다. 사이트맵을 제출했는데도 페이지가 검색에 나오지 않는다면 [구글에 안 나올 때 확인할 7가지](/ko/blog/site-not-on-google)를 순서대로 확인하세요.",
         },
       ],
     },

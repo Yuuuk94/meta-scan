@@ -137,7 +137,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "이 점검을 AI 도우미에게 맡기거나 요청 문구를 다듬고 싶다면 AI 프롬프트 모음(상단 메뉴의 Prompts, `/ko/prompts`)에서 복사해 쓸 수 있는 프롬프트를 참고하세요. 언어별 제목과 설명 문구를 다듬는 방법은 [title·description 작성법](/ko/blog/title-description)에서 다룹니다.",
+          text: "이 점검을 AI 도우미에게 맡기거나 요청 문구를 다듬고 싶다면 AI 프롬프트 모음([Prompts](/ko/prompts))에서 복사해 쓸 수 있는 프롬프트를 참고하세요. 언어별 제목과 설명 문구를 다듬는 방법은 [title·description 작성법](/ko/blog/title-description)에서 다룹니다.",
         },
       ],
     },

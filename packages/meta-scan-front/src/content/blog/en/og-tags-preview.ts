@@ -117,7 +117,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN's Preview card mocks up how your page will look on KakaoTalk, Google and X, and flags missing tags and image size. To run the check with an AI assistant, copy the \"Social sharing (Open Graph)\" prompt from our copy-ready AI prompts page (Prompts in the top menu).",
+          text: "META_SCAN's Preview card mocks up how your page will look on KakaoTalk, Google and X, and flags missing tags and image size. To run the check with an AI assistant, copy the \"Social sharing (Open Graph)\" prompt from our copy-ready AI prompts page ([Prompts](/en/prompts)).",
         },
       ],
     },

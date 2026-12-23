@@ -107,7 +107,7 @@ export const post: BlogPost = {
           items: [
             "**Read only the headings**: list a post's headings in order. Check whether they alone convey the flow and the answers.",
             "**Run a checker**: paste the URL into META_SCAN. The content quality checks report the number of H1s, heading order and body length.",
-            "**Ask an AI assistant**: in our copy-ready AI prompts page (Prompts in the top menu), the \"Basic SEO tags\" prompt reviews heading structure, and the \"Performance and JavaScript rendering\" prompt checks whether the body depends on JavaScript.",
+            "**Ask an AI assistant**: in our copy-ready AI prompts page ([Prompts](/en/prompts)), the \"Basic SEO tags\" prompt reviews heading structure, and the \"Performance and JavaScript rendering\" prompt checks whether the body depends on JavaScript.",
             "**View the page source**: right-click, choose \"View page source\", and search for the first sentence of the body. If it isn't there, the body is probably being filled in later by JavaScript.",
           ],
         },

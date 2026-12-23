@@ -168,7 +168,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN checks robots.txt, the sitemap, canonical and noindex for a URL in one pass. To run the audit with your own AI assistant, copy the indexing audit prompt (the Prompts page in the top menu). Once you're on Google, the next step is covered in [SEO vs AEO vs GEO](/en/blog/seo-aeo-geo).",
+          text: "META_SCAN checks robots.txt, the sitemap, canonical and noindex for a URL in one pass. To run the audit with your own AI assistant, copy the indexing audit prompt ([Prompts](/en/prompts)). Once you're on Google, the next step is covered in [SEO vs AEO vs GEO](/en/blog/seo-aeo-geo).",
         },
       ],
     },

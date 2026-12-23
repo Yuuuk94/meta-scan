@@ -134,7 +134,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "Once noindex is removed, use 'Request indexing' in Search Console's URL Inspection to ask Google to revisit. Requesting a few key pages is enough; the rest follow via the sitemap and links. Then watch the noindex exclusion count in the Pages report shrink over days to weeks. To polish the request or hand the audit to an AI assistant, use the copy-ready AI prompts (Prompts in the top menu, `/en/prompts`). To rule out other causes, continue with [why your site isn't on Google](/en/blog/site-not-on-google).",
+          text: "Once noindex is removed, use 'Request indexing' in Search Console's URL Inspection to ask Google to revisit. Requesting a few key pages is enough; the rest follow via the sitemap and links. Then watch the noindex exclusion count in the Pages report shrink over days to weeks. To polish the request or hand the audit to an AI assistant, use the copy-ready AI prompts ([Prompts](/en/prompts)). To rule out other causes, continue with [why your site isn't on Google](/en/blog/site-not-on-google).",
         },
       ],
     },

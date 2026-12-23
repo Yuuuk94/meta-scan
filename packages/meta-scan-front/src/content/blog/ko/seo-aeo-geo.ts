@@ -115,7 +115,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "평소 쓰는 AI에게 점검을 맡기고 싶다면 복사해서 쓰는 AI 점검 프롬프트(상단 메뉴의 Prompts 페이지)를 그대로 붙여 넣어 보세요. 페이지 주소만 바꾸면 SEO·AEO·GEO 항목별 체크리스트를 받을 수 있습니다.",
+          text: "평소 쓰는 AI에게 점검을 맡기고 싶다면 복사해서 쓰는 AI 점검 프롬프트([Prompts](/ko/prompts))를 그대로 붙여 넣어 보세요. 페이지 주소만 바꾸면 SEO·AEO·GEO 항목별 체크리스트를 받을 수 있습니다.",
         },
       ],
     },

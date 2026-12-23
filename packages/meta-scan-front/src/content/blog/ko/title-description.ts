@@ -130,7 +130,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "AI에게 점검을 맡기고 싶다면 AI 점검 프롬프트 모음(상단 메뉴의 Prompts)의 '기본 SEO 태그' 프롬프트를 복사해 ChatGPT나 Claude에 붙여 넣으세요. title, description뿐 아니라 대표 주소와 본문 제목 구조까지 한 번에 확인해 줍니다.",
+          text: "AI에게 점검을 맡기고 싶다면 AI 점검 프롬프트 모음([Prompts](/ko/prompts))의 '기본 SEO 태그' 프롬프트를 복사해 ChatGPT나 Claude에 붙여 넣으세요. title, description뿐 아니라 대표 주소와 본문 제목 구조까지 한 번에 확인해 줍니다.",
         },
       ],
     },

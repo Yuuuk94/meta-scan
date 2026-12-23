@@ -129,7 +129,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "요청 문구를 상황에 맞게 다듬고 싶다면 AI 프롬프트 모음(상단 메뉴의 Prompts, `/ko/prompts`)에서 바로 복사해 쓸 수 있는 점검용 프롬프트를 참고하세요. 페이지가 아예 검색에 안 보인다면 [구글에 안 나올 때 확인할 7가지](/ko/blog/site-not-on-google)부터 순서대로 보는 것을 권합니다.",
+          text: "요청 문구를 상황에 맞게 다듬고 싶다면 AI 프롬프트 모음([Prompts](/ko/prompts))에서 바로 복사해 쓸 수 있는 점검용 프롬프트를 참고하세요. 페이지가 아예 검색에 안 보인다면 [구글에 안 나올 때 확인할 7가지](/ko/blog/site-not-on-google)부터 순서대로 보는 것을 권합니다.",
         },
       ],
     },

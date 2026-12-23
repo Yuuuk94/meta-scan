@@ -129,7 +129,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "META_SCAN의 'AI 신호' 카드는 AI 크롤러 차단 여부, 구조화 데이터, FAQ처럼 AI 답변 노출에 더 직접적인 항목을 확인합니다. llms.txt가 제대로 열리는지까지 함께 보고 싶다면 AI 점검 프롬프트(상단 메뉴의 Prompts 페이지)를 복사해 평소 쓰는 AI에 붙여 넣으세요. llms.txt와 AI 크롤러 설정을 한 번에 점검해 줍니다.",
+          text: "META_SCAN의 'AI 신호' 카드는 AI 크롤러 차단 여부, 구조화 데이터, FAQ처럼 AI 답변 노출에 더 직접적인 항목을 확인합니다. llms.txt가 제대로 열리는지까지 함께 보고 싶다면 AI 점검 프롬프트([Prompts](/ko/prompts))를 복사해 평소 쓰는 AI에 붙여 넣으세요. llms.txt와 AI 크롤러 설정을 한 번에 점검해 줍니다.",
         },
       ],
     },

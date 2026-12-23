@@ -115,7 +115,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "If you'd rather have your usual AI assistant run the audit, paste one of the copy-ready AI audit prompts (the Prompts page in the top menu). Swap in your page URL and you get a checklist across SEO, AEO and GEO.",
+          text: "If you'd rather have your usual AI assistant run the audit, paste one of the copy-ready AI audit prompts ([Prompts](/en/prompts)). Swap in your page URL and you get a checklist across SEO, AEO and GEO.",
         },
       ],
     },

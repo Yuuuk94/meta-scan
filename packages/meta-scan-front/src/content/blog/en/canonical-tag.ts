@@ -113,7 +113,7 @@ export const post: BlogPost = {
             "**View the page source**: right-click the page, choose \"View page source\", press Ctrl+F (Cmd+F on Mac) and search for canonical. The address should be the live address of the page you're looking at.",
             "**Compare several pages**: check the home page, a blog post and a product page, and make sure they don't all point to the same address.",
             "**Search Console URL Inspection**: in Google Search Console (Google's free site management tool), compare \"User-declared canonical\" with \"Google-selected canonical\". If they differ, Google didn't accept yours.",
-            "**Run a checker**: META_SCAN's Indexing card checks whether a page has a canonical. For an AI-assisted review, use the \"Indexing and crawl paths\" prompt from our copy-ready AI prompts page (Prompts in the top menu).",
+            "**Run a checker**: META_SCAN's Indexing card checks whether a page has a canonical. For an AI-assisted review, use the \"Indexing and crawl paths\" prompt from our copy-ready AI prompts page ([Prompts](/en/prompts)).",
           ],
         },
         {
