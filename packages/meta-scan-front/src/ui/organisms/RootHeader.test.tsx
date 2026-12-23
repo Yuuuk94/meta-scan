@@ -4,6 +4,7 @@ import "@testing-library/jest-dom";
 jest.mock("server-only", () => ({}));
 jest.mock("@/ui/molecules/ToggleSetting", () => ({ ToggleSetting: () => null }));
 jest.mock("./ServiceStatus", () => ({ ServiceStatus: () => null }));
+jest.mock("next/navigation", () => ({ usePathname: () => "/en" }));
 
 import { RootHeader } from "@/ui/organisms/RootHeader";
 
@@ -52,5 +53,14 @@ describe("RootHeader menu labels (#98)", () => {
     expect(
       prompts.compareDocumentPosition(blog) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+});
+
+describe("RootHeader mobile menu (#107)", () => {
+  it("desktop controls are hidden below sm and a hamburger is present", async () => {
+    const { container } = await renderHeader("en");
+    expect(screen.getByRole("button", { name: "Open menu" })).toBeInTheDocument();
+    const desktop = container.querySelector("[data-desktop-nav]");
+    expect(desktop).toHaveClass("hidden", "sm:flex");
   });
 });

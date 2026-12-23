@@ -6,7 +6,14 @@
     "donate": "Support",
     "donateAriaLabel": "Support on Ko-fi",
     "blog": "Blog",
-    "prompts": "Prompts"
+    "prompts": "Prompts",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTheme": "Theme",
+    "menuLanguage": "Language",
+    "menuStatus": "Status",
+    "dark": "Dark",
+    "light": "Light"
   },
   "footer": {
     "copyright": "© 2026 Meta-Scan. All rights reserved.",
