@@ -4,6 +4,7 @@ import "@testing-library/jest-dom";
 jest.mock("server-only", () => ({}));
 jest.mock("@/ui/molecules/ToggleSetting", () => ({ ToggleSetting: () => null }));
 jest.mock("./ServiceStatus", () => ({ ServiceStatus: () => null }));
+jest.mock("next/navigation", () => ({ usePathname: () => "/en" }));
 
 import { RootHeader } from "@/ui/organisms/RootHeader";
 
