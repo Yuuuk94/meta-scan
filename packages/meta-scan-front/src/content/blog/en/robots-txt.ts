@@ -3,137 +3,153 @@ import type { BlogPost } from "../types";
 export const post: BlogPost = {
   slug: "robots-txt",
   lang: "en",
-  title: "How to Check robots.txt and 5 Common Mistakes",
+  title: "robots.txt: Don't Let One Line Hide Your Site",
   description:
-    "One robots.txt line can remove a site from search. Syntax, how to check yours, common mistakes like a leftover Disallow, and AI crawlers.",
+    "One wrong robots.txt line can pull your site out of Google and AI answers. How to check it yourself, five common accidents, and what to ask your developer.",
   publishedAt: "2026-11-12",
+  updatedAt: "2026-12-22",
   hub: "indexing",
   summary: [
-    "robots.txt is a plain text file at the root of your site that tells crawlers which paths they may and may not fetch.",
-    "The most common accident is a `Disallow: /` added during development that survives into production. The most common misunderstanding is that robots.txt blocks crawling, not indexing.",
+    "robots.txt is a short public notice at `yourdomain.com/robots.txt`. It tells the automated programs that read websites for search engines and AI services (called crawlers) which parts of your site they may visit and which they should stay out of.",
+    "One wrong line in it can quietly remove a campaign landing page, a product section, or the whole site from Google and from AI answers. You don't need to learn the syntax; you need to know what to look for and what to ask your developer.",
   ],
   sections: [
     {
-      heading: "Basic syntax",
+      heading: "Why marketers and PMs should care",
       blocks: [
         {
           type: "p",
-          text: "robots.txt must live at the domain root, like `https://yourdomain.com/robots.txt`; in a subfolder it is ignored. Each subdomain (`blog.yourdomain.com`) and each protocol (http/https) has its own robots.txt.",
-        },
-        {
-          type: "code",
-          text: "User-agent: *\nDisallow: /admin/\nAllow: /admin/public/\n\nSitemap: https://yourdomain.com/sitemap.xml",
-        },
-        {
-          type: "table",
-          head: ["Directive", "Meaning", "Example"],
-          rows: [
-            ["User-agent", "Which crawler the group applies to; `*` means all", "`User-agent: Googlebot`"],
-            ["Disallow", "Path that should not be crawled", "`Disallow: /admin/`"],
-            ["Allow", "Exception inside a disallowed path", "`Allow: /admin/public/`"],
-            ["Sitemap", "Full URL of your sitemap", "`Sitemap: https://.../sitemap.xml`"],
-          ],
+          text: "Search engines and AI assistants don't read the web by hand. Their crawlers visit pages automatically, and before visiting a site they check robots.txt first. Any path blocked there is skipped. A page that can't be read rarely shows up properly in search results, and it is far less likely to be cited as a source in an AI answer.",
         },
         {
           type: "p",
-          text: "Paths are case-sensitive: `Disallow: /Admin/` doesn't block `/admin/`. When rules overlap, Google follows the most specific (longest) matching rule.",
+          text: "The tricky part is that this file is usually set up during development, and changing it changes nothing you can see on screen. The site loads fine, and nobody notices until traffic drops weeks later. Opening the file yourself right after a launch or redesign, and again whenever traffic falls for no obvious reason, is the cheapest insurance you can buy.",
+        },
+        {
+          type: "callout",
+          label: "Key point",
+          text: "robots.txt is a 'do not enter' sign. Keeping a page out of search results is a different instruction, called noindex. Mixing up the two is where most accidents start.",
         },
       ],
     },
     {
-      heading: "How to check your robots.txt now",
+      heading: "Check it yourself in three minutes",
       blocks: [
         {
           type: "list",
           ordered: true,
           items: [
-            "Type `yourdomain.com/robots.txt` into the address bar. A 404 means the file doesn't exist, in which case Google crawls without restrictions.",
-            "In Search Console, open Settings > robots.txt report to see the version Google last fetched, when, and any errors.",
-            "For a specific page, use URL Inspection and look at whether crawling is allowed.",
+            "Type `yourdomain.com/robots.txt` into your browser. If you see a few lines of text, the file exists. If you get a 'not found' (404) page, there is no file, and Google will crawl everything.",
+            "Look for `Disallow: /` (a single slash) under `User-agent: *`. Together they mean 'every crawler, stay out of the entire site'. If you see that on your live site, tell your developer right away.",
+            "In Google Search Console (Google's free tool that shows how Google sees your site), open Settings > robots.txt report to see the version Google last fetched and any errors.",
+            "To check one specific page, paste its address into URL Inspection at the top of Search Console and look at 'Crawl allowed?'.",
           ],
         },
         {
-          type: "callout",
-          label: "Key point",
-          text: "A 404 for robots.txt is fine, but a server error such as 500 can make Google pause crawling the entire site. If the file exists, it must return 200.",
+          type: "p",
+          text: "When you scan an address with META_SCAN, robots.txt is the first thing it reads, and it tells you immediately if that page is blocked. You get a plain allowed-or-blocked answer without having to interpret the file yourself.",
         },
       ],
     },
     {
-      heading: "Five common mistakes",
+      heading: "Five accidents that actually happen",
       blocks: [
-        { type: "h3", text: "1. Disallow: / left over after launch" },
+        { type: "h3", text: "1. A development block ships to production" },
         {
           type: "p",
-          text: "A `Disallow: /` meant to keep staging out of search ships to production. If you split robots.txt by environment variable, opening the live file right after each deploy is the most reliable safeguard.",
+          text: "Teams add `Disallow: /` so a test site stays out of search, and the same file goes live at launch. If traffic collapses right after a redesign, this is the first thing to rule out.",
         },
-        { type: "h3", text: "2. Using robots.txt to keep pages out of the index" },
+        { type: "h3", text: "2. Using robots.txt to hide pages from search" },
         {
           type: "p",
-          text: "A blocked page can still appear in results as a bare URL if other sites link to it, because Google can't read its content. To remove a page from results, leave it crawlable and add `noindex`.",
+          text: "A page blocked by robots.txt can still appear in results as a bare link with no description if other sites link to it. Google can't read the page, so it never sees a request to drop it. To keep a page out of results reliably, leave it open in robots.txt and add noindex instead. The difference is covered in [how to check for an accidental noindex](/en/blog/noindex-check).",
         },
-        { type: "h3", text: "3. Blocking CSS and JavaScript folders" },
+        { type: "h3", text: "3. Blocking design and script files" },
         {
           type: "p",
-          text: "Blocking resource folders such as `Disallow: /static/` stops Google rendering the page properly, which can lead to wrong conclusions about mobile-friendliness or content. Don't block resources.",
+          text: "If the folders holding your styling and scripts (CSS and JavaScript) are blocked, Google can't render the page the way a visitor sees it. It may conclude the page is empty or broken on mobile.",
         },
-        { type: "h3", text: "4. A missing trailing slash" },
+        { type: "h3", text: "4. One slash changes the scope" },
         {
           type: "p",
-          text: "`Disallow: /blog` blocks `/blog`, `/blog/`, `/blog-old` and `/blogger`. To block just the folder, write `Disallow: /blog/`.",
+          text: "`Disallow: /event` blocks not only the `/event/` folder but every address that starts with those letters, such as `/event-2026` or `/events`. It is worth confirming with your developer that only the intended folder is blocked. Paths are also case-sensitive.",
         },
-        { type: "h3", text: "5. Relying on unsupported directives" },
+        { type: "h3", text: "5. The file returns a server error" },
         {
           type: "p",
-          text: "Google doesn't support `Crawl-delay`, and a `Noindex:` line in robots.txt does nothing. For Google, the meaningful directives are `User-agent`, `Disallow`, `Allow` and `Sitemap`.",
+          text: "A missing robots.txt (404) is fine. A server error (5xx) is not: Google may pause crawling the whole site until the file loads again. A file that exists but fails is more dangerous than no file at all.",
         },
       ],
     },
     {
-      heading: "What about AI crawlers?",
+      heading: "Want to appear in AI answers? Check the AI crawlers",
       blocks: [
         {
           type: "p",
-          text: "AI companies run their own named crawlers, and most say they follow robots.txt. The important detail is that one company may run separate crawlers for **training** and for **search and answers**.",
+          text: "AI companies run their own named crawlers, and most state in their official docs that they respect robots.txt. The important detail: one company often runs separate crawlers for **model training** and for **search and answers**. If you don't want your content used for training but do want to be cited in answers, you have to treat them separately.",
         },
         {
           type: "table",
-          head: ["Name", "Company", "Purpose"],
+          head: ["Crawler", "Company", "Purpose"],
           rows: [
-            ["GPTBot", "OpenAI", "Collects data for model training"],
-            ["OAI-SearchBot", "OpenAI", "Surfaces sites in ChatGPT search"],
-            ["ClaudeBot", "Anthropic", "Collects data for model training"],
-            ["PerplexityBot", "Perplexity", "Surfaces sites in Perplexity search"],
-            ["Google-Extended", "Google", "Controls use for Gemini (no effect on Google Search)"],
+            ["GPTBot", "OpenAI", "Collecting data for model training"],
+            ["OAI-SearchBot", "OpenAI", "Appearing in ChatGPT search results"],
+            ["ClaudeBot", "Anthropic", "Collecting data for model training"],
+            ["PerplexityBot", "Perplexity", "Appearing in Perplexity search results"],
+            ["Google-Extended", "Google", "Controls use for Gemini training (no effect on Google Search)"],
+          ],
+        },
+        {
+          type: "code",
+          text: "# Example: block training, allow search and answers\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nAllow: /",
+        },
+        {
+          type: "p",
+          text: "Crawler names and policies change, so check each company's official documentation before deciding. See [our AI crawler guide](/en/blog/ai-crawlers) for how they differ and [getting cited by AI search](/en/blog/ai-search-citation) for what makes a page quotable.",
+        },
+      ],
+    },
+    {
+      heading: "What to ask your developer",
+      blocks: [
+        {
+          type: "p",
+          text: "Copy the list below into your request. Ask for the current robots.txt contents along with the yes/no answers, so you have something to compare against next time.",
+        },
+        {
+          type: "list",
+          items: [
+            "Please confirm the live robots.txt has no `Disallow: /` under `User-agent: *`.",
+            "Are the robots.txt files for test and live environments separate, and is the live version actually deployed?",
+            "Please confirm CSS, JavaScript, and image folders are not blocked.",
+            "Does robots.txt load normally (status 200) without server errors?",
+            "Is there a `Sitemap: https://yourdomain.com/sitemap.xml` line at the bottom?",
+            "Which AI crawlers (OAI-SearchBot, PerplexityBot, etc.) are allowed or blocked, and does that match our policy?",
           ],
         },
         {
           type: "p",
-          text: "If you want AI answers to cite you, at least don't block the search and answer crawlers. If you don't want to be used for training, block only the training crawlers.",
-        },
-        {
-          type: "code",
-          text: "# Block training, allow search\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nAllow: /",
-        },
-        {
-          type: "p",
-          text: "Crawler names and policies change, so confirm them in each company's documentation. A fuller list is in [AI crawler settings](/en/blog/ai-crawlers). META_SCAN's AI signals card checks whether these rules block [AI search](/en/blog/ai-search-citation) visibility.",
+          text: "If you'd like to tailor the wording, the copy-ready AI prompts page ([Prompts](/en/prompts)) has audit prompts you can paste straight into an AI assistant. If a page doesn't show up in search at all, work through [why your site isn't on Google](/en/blog/site-not-on-google) step by step.",
         },
       ],
     },
   ],
   faq: [
     {
-      q: "Is it a problem if I have no robots.txt?",
-      a: "No. Without one (404), Google assumes no restrictions and crawls everything. It is still worth having one to point to your sitemap.",
+      q: "Is it a problem if I don't have a robots.txt?",
+      a: "No. Without one (404), Google assumes there are no restrictions and crawls everything. It is still worth having one, if only to point crawlers to your sitemap.",
     },
     {
-      q: "How quickly do robots.txt changes take effect?",
-      a: "Google generally caches robots.txt for up to about a day. If it is urgent, you can request a recrawl from the robots.txt report in Search Console.",
+      q: "I fixed robots.txt. When does it take effect?",
+      a: "Google generally caches robots.txt for about a day. If it's urgent, you can request a refetch from the robots.txt report in Search Console.",
     },
     {
-      q: "I only want to hide one page from search.",
-      a: "Add `<meta name=\"robots\" content=\"noindex\">` to that page and don't block it in robots.txt. Google has to read the page to see the noindex.",
+      q: "I only want to remove one page from search.",
+      a: "Add noindex to that page and do not block it in robots.txt. Google has to be able to read the page to see the noindex.",
+    },
+    {
+      q: "What happens if I block every AI crawler?",
+      a: "If you also block the search and answer crawlers, those AI services can't read your pages directly, which makes it less likely they'll cite you. Decide on training crawlers and answer crawlers separately.",
     },
   ],
   related: ["site-not-on-google", "llms-txt", "ai-crawlers"],
