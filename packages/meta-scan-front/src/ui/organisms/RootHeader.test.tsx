@@ -54,3 +54,12 @@ describe("RootHeader menu labels (#98)", () => {
     ).toBeTruthy();
   });
 });
+
+describe("RootHeader mobile menu (#107)", () => {
+  it("desktop controls are hidden below sm and a hamburger is present", async () => {
+    const { container } = await renderHeader("en");
+    expect(screen.getByRole("button", { name: "Open menu" })).toBeInTheDocument();
+    const desktop = container.querySelector("[data-desktop-nav]");
+    expect(desktop).toHaveClass("hidden", "sm:flex");
+  });
+});
